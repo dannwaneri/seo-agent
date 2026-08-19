@@ -492,10 +492,12 @@ def _run_serp_features(argv: list[str]) -> None:
 
 
 def _run_llm_visibility(argv: list[str]) -> None:
-    """Handle: python main.py llm-visibility --domain D --queries FILE [--project NAME] [--max N]"""
+    """Handle: python main.py llm-visibility --domain D --queries FILE [--project NAME] [--max N] [--engines LIST]"""
+    from modules.llm_visibility import ALL_ENGINES
+
     parser = argparse.ArgumentParser(
         prog="main.py llm-visibility",
-        description="Check whether your domain appears in Claude's answers to your target queries.",
+        description="Check whether your domain gets cited across AI answer engines for your target queries.",
     )
     parser.add_argument("--domain",  required=True, metavar="DOMAIN",
                         help='Your domain, e.g. "dannwaneri.com"')
@@ -504,13 +506,30 @@ def _run_llm_visibility(argv: list[str]) -> None:
     parser.add_argument("--project", metavar="NAME", help="Project name — output goes to projects/NAME/")
     parser.add_argument("--max",     type=int, default=20, metavar="N",
                         help="Max queries to check (default: 20)")
+    parser.add_argument("--engines", metavar="LIST", default=None,
+                        help="Comma-separated engines to check, from: " + ", ".join(ALL_ENGINES) +
+                             " (default: all)")
     args = parser.parse_args(argv)
 
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    engines = [e.strip() for e in args.engines.split(",")] if args.engines else None
+    requested = engines or list(ALL_ENGINES)
+
+    if "claude" in requested and not os.environ.get("ANTHROPIC_API_KEY"):
         print(
             "ERROR: ANTHROPIC_API_KEY is not set.\n"
             "Export it before running:\n"
             "  export ANTHROPIC_API_KEY=sk-ant-...",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    if any(e != "claude" for e in requested) and not (
+        os.environ.get("SEARCHAPI_KEY") or os.environ.get("SEARCHAPI_API_KEY")
+    ):
+        print(
+            "ERROR: SEARCHAPI_KEY is not set.\n"
+            "Export it before running:\n"
+            "  export SEARCHAPI_KEY=your-key-here",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -526,6 +545,7 @@ def _run_llm_visibility(argv: list[str]) -> None:
         queries_input=args.queries,
         project_dir=project_dir,
         max_queries=args.max,
+        engines=engines,
     )
 
 

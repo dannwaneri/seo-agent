@@ -49,7 +49,7 @@ Everything is open source.
 - `gsc-insights` — parse a Search Console export and find quick wins and cannibalisation
 - `relevance-score` — score candidate pages as internal link sources for a target URL
 - `cluster-audit` — map your full site into topic clusters, find orphans and missing hubs
-- `serp-features` — query SerpApi for each target query and detect which SERP features are present (AI Overview, featured snippet, PAA, image pack, video results, local pack, knowledge panel)
+- `serp-features` — query SearchApi for each target query and detect which SERP features are present (AI Overview, featured snippet, PAA, image pack, video results, local pack, knowledge panel)
 - `llm-visibility` — query Claude, ChatGPT, Gemini, Perplexity, and Bing Copilot with your target queries and check whether your domain gets cited across each engine
 
 ---
@@ -58,9 +58,8 @@ Everything is open source.
 
 - [Browser Use](https://github.com/browser-use/browser-use) — real browser navigation via Playwright
 - [Anthropic Claude API](https://console.anthropic.com) — structured SEO signal extraction (Haiku for modules, Sonnet for core)
-- [SerpApi](https://serpapi.com) — structured SERP data for feature detection (free tier: 100 searches/month)
-- [SearchApi](https://www.searchapi.io/?utm_source=github&utm_medium=Ambassador&utm_campaign=dannwaneri.com) — ChatGPT, Gemini, Perplexity, and Bing Copilot answer-engine queries for LLM visibility (a different company from SerpApi above — don't mix up the two keys)
-- [httpx](https://www.python-httpx.org/) — async broken link detection, SerpApi calls, and SearchApi calls
+- [SearchApi](https://www.searchapi.io/?utm_source=github&utm_medium=Ambassador&utm_campaign=dannwaneri.com) — structured Google SERP data for feature detection, plus ChatGPT, Gemini, Perplexity, and Bing Copilot answer-engine queries for LLM visibility
+- [httpx](https://www.python-httpx.org/) — async broken link detection and SearchApi calls
 - Python 3.11+, flat JSON state files, no database required
 
 ---
@@ -186,7 +185,7 @@ python main.py cluster-audit --pages pages.txt
 python main.py cluster-audit --pages pages.txt --project acme
 ```
 
-**SERP feature detection** — detect which SERP features are present for your target queries (via SerpApi):
+**SERP feature detection** — detect which SERP features are present for your target queries (via SearchApi):
 
 ```bash
 # single query
@@ -199,10 +198,10 @@ python main.py serp-features --queries gsc-export.csv --project naija-payments
 python main.py serp-features --queries queries.txt --max 10 --project acme
 ```
 
-Requires a SerpApi key (free tier: 100 searches/month, no credit card):
+Requires a SearchApi key (see [Environment Variables](#environment-variables)):
 
 ```bash
-export SERPAPI_KEY="your-key-here"
+export SEARCHAPI_KEY="your-key-here"
 ```
 
 Outputs `serp-features.md` — a feature matrix table and per-query opportunity notes.
@@ -269,21 +268,21 @@ Builds the full internal link graph from a page list. Counts incoming links per 
 
 ### SERP Feature Detector
 
-Calls SerpApi for each query and detects seven feature types from the structured JSON response — no browser, no CAPTCHA, no bot detection:
+Calls SearchApi's Google engine for each query and detects seven feature types from the structured JSON response — no browser, no CAPTCHA, no bot detection:
 
 | Feature | What it means for you |
 |---------|----------------------|
 | AI Overview | Google is summarising this topic — open with a direct 40–60 word answer; use structured headings |
-| Featured snippet | Optimise for answer-box format — direct answer in first paragraph |
+| Featured snippet | Optimise for answer-box format — direct answer in first paragraph. Rare now that AI Overview covers most of the same queries. |
 | People Also Ask | Add an FAQ section using the exact PAA question wording as `<h3>` headings |
 | Image pack | Add optimised images with keyword-matching alt text and file names |
-| Video results | A short explainer video could rank in this slot |
+| Video results | Includes YouTube Shorts. A short explainer video (or Short) could rank in this slot |
 | Local pack | Organic intent is local; consider whether this query is worth targeting |
 | Knowledge panel | Entity query — structured data and authoritative content help |
 
 Results write to `serp-features.md` with a feature matrix and per-query opportunities.
 
-Requires a free SerpApi account ([serpapi.com](https://serpapi.com)) — 100 searches/month free, no credit card. Set `SERPAPI_KEY` in your environment before running.
+Requires a SearchApi account ([searchapi.io](https://www.searchapi.io/?utm_source=github&utm_medium=Ambassador&utm_campaign=dannwaneri.com)). Set `SEARCHAPI_KEY` in your environment before running — the same key used by `llm-visibility`'s non-Claude engines.
 
 ### LLM Visibility Checker
 
@@ -406,8 +405,7 @@ See `core/attestation_setup.py` for the helper module and `run_verifier.py` for 
 | Variable | Required for | Notes |
 |----------|-------------|-------|
 | `ANTHROPIC_API_KEY` | Everything | Claude API access |
-| `SERPAPI_KEY` | `serp-features` | Free at [serpapi.com](https://serpapi.com) — 100 searches/month, no credit card |
-| `SEARCHAPI_KEY` | `llm-visibility` (ChatGPT/Gemini/Perplexity/Copilot) | From [searchapi.io](https://www.searchapi.io/?utm_source=github&utm_medium=Ambassador&utm_campaign=dannwaneri.com) — a different company from SerpApi above |
+| `SEARCHAPI_KEY` | `serp-features`, `llm-visibility` (ChatGPT/Gemini/Perplexity/Copilot) | From [searchapi.io](https://www.searchapi.io/?utm_source=github&utm_medium=Ambassador&utm_campaign=dannwaneri.com) |
 | `PAGESPEED_API_KEY` | `--pagespeed` | Free at [console.cloud.google.com](https://console.cloud.google.com) |
 | `SMTP_HOST` | `--email` | e.g. `smtp.gmail.com` |
 | `SMTP_PORT` | `--email` | e.g. `587` |
@@ -446,7 +444,7 @@ seo-agent/
 │   ├── cluster_audit.py
 │   ├── gsc_insights.py
 │   ├── relevance_scorer.py
-│   ├── serp_features.py    # SerpApi-based SERP feature detection
+│   ├── serp_features.py    # SearchApi-based SERP feature detection
 │   ├── llm_visibility.py   # Multi-engine LLM visibility checker (Claude + SearchApi engines)
 │   └── searchapi_client.py # SearchApi.io client — ChatGPT, Gemini, Perplexity, Bing Copilot
 │
@@ -509,8 +507,9 @@ Known constraints to be aware of before running:
 - Broken link checker only checks same-domain links by default
 
 **SERP feature detection (`serp-features`)**
-- Requires a SerpApi key (`SERPAPI_KEY`). Free tier is 100 searches/month — enough for ~15–20 target queries run monthly.
-- Results reflect the SERP at time of the API call. SerpApi uses residential proxies to retrieve real Google results, so data is accurate but not guaranteed to match what you'd see from your exact location.
+- Requires a SearchApi key (`SEARCHAPI_KEY`), shared with `llm-visibility`'s non-Claude engines.
+- Results reflect the SERP at time of the API call, not a guaranteed match for what you'd see from your exact location.
+- `answer_box` (featured snippet) rarely fires on live results now — AI Overview has replaced it for most query types tested so far.
 - AI Overview detection checks the `ai_overview` top-level key and `related_questions` type — if Google changes how it structures this in the response, the detection may need updating.
 
 **LLM visibility (`llm-visibility`)**

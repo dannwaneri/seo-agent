@@ -1,19 +1,19 @@
 """
-SERP Feature Detector — powered by SerpApi
+SERP Feature Detector — powered by SearchApi
 
 Detects which Google SERP features are present for each target query:
   - AI Overview
   - Featured snippet (answer box)
   - People Also Ask
   - Image pack
-  - Video results
+  - Video results (including YouTube Shorts)
   - Local pack
   - Knowledge panel
 
 No browser. No CAPTCHA. One clean API call per query.
 
-Requires a SerpApi key (free tier: 100 searches/month):
-  export SERPAPI_KEY="your-key-here"
+Requires a SearchApi key: https://www.searchapi.io
+  export SEARCHAPI_KEY="your-key-here"
 
 Usage:
   python main.py serp-features --query "does twitch pay nigerians" [--project NAME]
@@ -28,17 +28,17 @@ from pathlib import Path
 import httpx
 
 
-_ENDPOINT = "https://serpapi.com/search.json"
-_INTER_QUERY_DELAY = 1  # seconds — SerpApi handles rate limiting on their end
+_ENDPOINT = "https://www.searchapi.io/api/v1/search"
+_INTER_QUERY_DELAY = 1  # seconds — SearchApi handles rate limiting on their end
 
 
 def _get_api_key() -> str:
-    key = os.environ.get("SERPAPI_KEY") or os.environ.get("SERPAPI_API_KEY")
+    key = os.environ.get("SEARCHAPI_KEY") or os.environ.get("SEARCHAPI_API_KEY")
     if not key:
         raise EnvironmentError(
-            "SERPAPI_KEY is not set.\n"
+            "SEARCHAPI_KEY is not set.\n"
             "Export it before running:\n"
-            "  export SERPAPI_KEY=your-key-here\n"
+            "  export SEARCHAPI_KEY=your-key-here\n"
             "Or add it to your .env file."
         )
     return key
@@ -61,7 +61,7 @@ def _check_query(query: str, api_key: str) -> dict:
         data = response.json()
 
         if data.get("search_metadata", {}).get("status") != "Success":
-            result["error"] = f"SerpApi error: {data.get('error', 'unknown')}"
+            result["error"] = f"SearchApi error: {data.get('error', 'unknown')}"
             return result
 
         features = {}
@@ -75,7 +75,8 @@ def _check_query(query: str, api_key: str) -> dict:
             )
         )
 
-        # Featured snippet — answer_box present and not an AI overview variant
+        # Featured snippet — answer_box present and not an AI overview variant.
+        # Rare on live results now that AI Overview covers most of the same queries.
         answer_box = data.get("answer_box") or {}
         features["featured_snippet"] = bool(answer_box) and answer_box.get("type") not in (
             "ai_overview",
@@ -88,15 +89,16 @@ def _check_query(query: str, api_key: str) -> dict:
         # Image pack
         features["image_pack"] = bool(data.get("inline_images"))
 
-        # Video results — inline videos or perspectives with video thumbnails
-        features["video_results"] = bool(data.get("inline_videos")) or any(
-            p.get("video") for p in data.get("perspectives", [])
+        # Video results — inline videos, YouTube Shorts, or perspectives with video thumbnails
+        features["video_results"] = (
+            bool(data.get("inline_videos"))
+            or bool(data.get("inline_shorts"))
+            or any(p.get("video") for p in data.get("perspectives", []))
         )
 
-        # Local pack — map + place listings
-        features["local_pack"] = bool(
-            (data.get("local_results") or {}).get("places")
-        )
+        # Local pack — SearchApi returns local_results as a list of places directly
+        # (SerpApi nests this under local_results.places — different shape, same signal)
+        features["local_pack"] = bool(data.get("local_results"))
 
         # Knowledge panel
         features["knowledge_panel"] = bool(data.get("knowledge_graph"))
@@ -135,7 +137,7 @@ def _opportunities(features: dict) -> list[str]:
         )
     if features.get("video_results"):
         ops.append(
-            "Video results present — a short explainer video on this topic could rank here"
+            "Video results present — a short explainer video (or Short) on this topic could rank here"
         )
     if features.get("local_pack"):
         ops.append(
@@ -185,7 +187,7 @@ def _write_report(results: list[dict], report_path: Path) -> None:
         "",
         f"**Generated:** {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
         f"**Queries checked:** {len(results)}",
-        f"**Powered by:** SerpApi",
+        f"**Powered by:** SearchApi",
         "",
         "## Feature Matrix",
         "",
@@ -235,7 +237,7 @@ def run(
     else:
         raise ValueError("Provide --query or --queries")
 
-    print(f"[serp] Checking {len(queries)} quer{'y' if len(queries) == 1 else 'ies'} via SerpApi...")
+    print(f"[serp] Checking {len(queries)} quer{'y' if len(queries) == 1 else 'ies'} via SearchApi...")
 
     results = []
     for i, q in enumerate(queries, 1):

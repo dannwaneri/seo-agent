@@ -59,7 +59,7 @@ Everything is open source.
 - [Browser Use](https://github.com/browser-use/browser-use) — real browser navigation via Playwright
 - [Anthropic Claude API](https://console.anthropic.com) — structured SEO signal extraction (Haiku for modules, Sonnet for core)
 - [SerpApi](https://serpapi.com) — structured SERP data for feature detection (free tier: 100 searches/month)
-- [SearchApi](https://www.searchapi.io) — ChatGPT, Gemini, Perplexity, and Bing Copilot answer-engine queries for LLM visibility (a different company from SerpApi above — don't mix up the two keys)
+- [SearchApi](https://www.searchapi.io/?utm_source=github&utm_medium=Ambassador&utm_campaign=dannwaneri.com) — ChatGPT, Gemini, Perplexity, and Bing Copilot answer-engine queries for LLM visibility (a different company from SerpApi above — don't mix up the two keys)
 - [httpx](https://www.python-httpx.org/) — async broken link detection, SerpApi calls, and SearchApi calls
 - Python 3.11+, flat JSON state files, no database required
 
@@ -407,7 +407,7 @@ See `core/attestation_setup.py` for the helper module and `run_verifier.py` for 
 |----------|-------------|-------|
 | `ANTHROPIC_API_KEY` | Everything | Claude API access |
 | `SERPAPI_KEY` | `serp-features` | Free at [serpapi.com](https://serpapi.com) — 100 searches/month, no credit card |
-| `SEARCHAPI_KEY` | `llm-visibility` (ChatGPT/Gemini/Perplexity/Copilot) | From [searchapi.io](https://www.searchapi.io) — a different company from SerpApi above |
+| `SEARCHAPI_KEY` | `llm-visibility` (ChatGPT/Gemini/Perplexity/Copilot) | From [searchapi.io](https://www.searchapi.io/?utm_source=github&utm_medium=Ambassador&utm_campaign=dannwaneri.com) — a different company from SerpApi above |
 | `PAGESPEED_API_KEY` | `--pagespeed` | Free at [console.cloud.google.com](https://console.cloud.google.com) |
 | `SMTP_HOST` | `--email` | e.g. `smtp.gmail.com` |
 | `SMTP_PORT` | `--email` | e.g. `587` |

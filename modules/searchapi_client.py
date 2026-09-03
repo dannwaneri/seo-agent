@@ -96,6 +96,58 @@ def query_engine(engine: str, query: str, api_key: str | None = None, timeout: f
     return result
 
 
+def query_google_domains(query: str, api_key: str | None = None, max_results: int = 10, timeout: float = 30) -> dict:
+    """
+    Query SearchApi's Google engine and return the organic-result domains for a query.
+
+    Unlike query_engine(), this hits engine=google (classic search, not an AI
+    answer engine), so it isn't in ENGINES. Used for domain discovery, not
+    citation checking.
+
+    Returns:
+      {"query": query, "domains": [str, ...], "error": str | None}
+
+    domains are deduplicated, lowercased, host-only (no scheme/path), in
+    ranking order, capped at max_results.
+    """
+    api_key = api_key or get_api_key()
+    result = {"query": query, "domains": [], "error": None}
+
+    params = {"engine": "google", "q": query, "api_key": api_key}
+
+    try:
+        response = httpx.get(_ENDPOINT, params=params, timeout=timeout)
+        response.raise_for_status()
+        data = response.json()
+
+        status = data.get("search_metadata", {}).get("status")
+        if status and status != "Success":
+            result["error"] = f"SearchApi error: {data.get('error', status)}"
+            return result
+
+        seen = set()
+        domains = []
+        for item in data.get("organic_results", []):
+            link = item.get("link") or ""
+            host = link.split("//")[-1].split("/")[0].lower()
+            host = host[4:] if host.startswith("www.") else host
+            if host and host not in seen:
+                seen.add(host)
+                domains.append(host)
+            if len(domains) >= max_results:
+                break
+        result["domains"] = domains
+
+    except httpx.HTTPStatusError as exc:
+        result["error"] = f"HTTP {exc.response.status_code}: {exc.response.text[:200]}"
+    except httpx.RequestError as exc:
+        result["error"] = f"Request error: {exc}"
+    except Exception as exc:
+        result["error"] = str(exc)
+
+    return result
+
+
 def domain_cited(result: dict, domain: str) -> tuple[bool, list[dict]]:
     """
     Check whether `domain` appears among a query_engine() result's reference_links.

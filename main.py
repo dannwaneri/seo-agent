@@ -549,6 +549,45 @@ def _run_llm_visibility(argv: list[str]) -> None:
     )
 
 
+def _run_ai_crawlability(argv: list[str]) -> None:
+    """Handle: python main.py ai-crawlability (--domains D1,D2 | --discover Q1,Q2) [--project NAME] [--max-domains N]"""
+    parser = argparse.ArgumentParser(
+        prog="main.py ai-crawlability",
+        description="Check whether robots.txt/llms.txt/sitemap.xml serve real text or fall through to an HTML shell.",
+    )
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--domains",  metavar="LIST", help="Comma-separated domains to check directly")
+    group.add_argument("--discover", metavar="LIST",
+                        help="Comma-separated search queries — discovers domains from Google organic "
+                             "results via SearchApi, then checks all of them")
+    parser.add_argument("--project",     metavar="NAME", help="Project name — output goes to projects/NAME/")
+    parser.add_argument("--max-domains", type=int, default=20, metavar="N",
+                        help="Max domains to check in --discover mode (default: 20)")
+    args = parser.parse_args(argv)
+
+    if args.discover and not (os.environ.get("SEARCHAPI_KEY") or os.environ.get("SEARCHAPI_API_KEY")):
+        print(
+            "ERROR: SEARCHAPI_KEY is not set.\n"
+            "Export it before running:\n"
+            "  export SEARCHAPI_KEY=your-key-here",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    project_dir = None
+    if args.project:
+        project_dir = os.path.join(REPO_ROOT, "projects", args.project)
+        os.makedirs(project_dir, exist_ok=True)
+
+    from modules.ai_crawlability import run as crawl_run
+    crawl_run(
+        domains=[d.strip() for d in args.domains.split(",")] if args.domains else None,
+        discover_queries=[q.strip() for q in args.discover.split(",")] if args.discover else None,
+        max_domains=args.max_domains,
+        project_dir=project_dir,
+    )
+
+
 def main() -> None:
     if len(sys.argv) > 1 and sys.argv[1] == "qualify-backlinks":
         _run_qualify_backlinks(sys.argv[2:])
@@ -572,6 +611,10 @@ def main() -> None:
 
     if len(sys.argv) > 1 and sys.argv[1] == "llm-visibility":
         _run_llm_visibility(sys.argv[2:])
+        return
+
+    if len(sys.argv) > 1 and sys.argv[1] == "ai-crawlability":
+        _run_ai_crawlability(sys.argv[2:])
         return
 
     parser = argparse.ArgumentParser(

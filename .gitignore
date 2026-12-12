@@ -34,3 +34,6 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Tool-agent run outputs (python main.py agent-audit)
+agent-runs/

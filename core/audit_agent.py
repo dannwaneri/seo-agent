@@ -1,0 +1,334 @@
+"""Tool-using audit agent.
+
+The classic pipeline (main.py run_audit) runs every step in a fixed order and
+asks Claude one question at the end. This agent gives Claude the steps as
+tools and lets it decide which ones to call for a URL.
+
+Tools come from code that already exists in this repo:
+    fetch_page            core/browser.py
+    check_links           core/linkchecker.py
+    check_ai_crawlability modules/ai_crawlability.py
+    check_structured_data premium/structured_data.py  (only if premium/ exists)
+    check_pagespeed       premium/pagespeed.py        (only if premium/ and PAGESPEED_API_KEY)
+
+The loop is bounded: at most MAX_TURNS model calls per URL, no retries.
+It never writes state.json and never records attestation fingerprints, so
+agent runs stay out of the attestation experiment's data.
+
+Usage:
+    python main.py agent-audit https://example.com/page [more URLs...]
+"""
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from urllib.parse import urlparse
+
+import anthropic
+
+from core.extractor import MODEL, _strip_fences, _error_result
+
+AGENT_NAME = "seo-audit-agent"
+MAX_TURNS = 8
+MAX_TOKENS = 2048
+_RESULT_PREVIEW_CHARS = 4000  # how much of a tool result Sentry keeps
+
+_SYSTEM = """\
+You are an SEO auditor. You get one URL. Use the tools to inspect it, then \
+give your verdict. Call fetch_page first; the other page tools need it.
+
+When you are done, reply with ONLY a JSON object, no prose and no markdown \
+fences, that matches this schema:
+
+{
+  "url": "string",
+  "final_url": "string",
+  "status_code": 200,
+  "title": { "value": "string or null", "length": 0, "status": "PASS or FAIL" },
+  "description": { "value": "string or null", "length": 0, "status": "PASS or FAIL" },
+  "h1": { "count": 0, "value": "string or null", "status": "PASS or FAIL" },
+  "canonical": { "value": "string or null", "status": "PASS or FAIL" },
+  "flags": ["array of string descriptions of issues"],
+  "checks_run": ["names of the tools you used"],
+  "human_review": false
+}
+
+PASS/FAIL rules:
+- title: FAIL if null/empty OR length > 60 characters
+- description: FAIL if null/empty OR length > 160 characters
+- h1: FAIL if count == 0 OR count > 1
+- canonical: FAIL if null/empty
+- flags: one entry per issue you found with any tool
+- human_review: true if status_code >= 400 or a tool failed\
+"""
+
+
+# ---------------------------------------------------------------------------
+# Tools
+# ---------------------------------------------------------------------------
+
+class _Tools:
+    """Tool implementations for one URL. Holds the fetched snapshots."""
+
+    def __init__(self):
+        self.snapshots: dict[str, dict] = {}
+        self.premium_sd = None
+        self.premium_ps = None
+        self.pagespeed_key = os.environ.get("PAGESPEED_API_KEY") or None
+        try:
+            from premium.structured_data import extract_json_ld
+            self.premium_sd = extract_json_ld
+        except ImportError:
+            pass
+        if self.pagespeed_key:
+            try:
+                from premium.pagespeed import check_pagespeed
+                self.premium_ps = check_pagespeed
+            except ImportError:
+                pass
+
+    def definitions(self) -> list[dict]:
+        url_param = {
+            "type": "object",
+            "properties": {"url": {"type": "string", "description": "Absolute page URL"}},
+            "required": ["url"],
+        }
+        defs = [
+            {
+                "name": "fetch_page",
+                "description": "Load the page in a real browser. Returns status code, "
+                               "final URL, title, meta description, H1s, canonical, and "
+                               "counts of links and JSON-LD blocks.",
+                "input_schema": url_param,
+            },
+            {
+                "name": "check_links",
+                "description": "Check same-domain links on a fetched page for broken "
+                               "status (4xx/5xx). Call fetch_page on the URL first.",
+                "input_schema": url_param,
+            },
+            {
+                "name": "check_ai_crawlability",
+                "description": "Check if robots.txt, llms.txt and sitemap.xml on a domain "
+                               "serve real files or fall back to an HTML page.",
+                "input_schema": {
+                    "type": "object",
+                    "properties": {"domain": {"type": "string", "description": "Bare domain, e.g. example.com"}},
+                    "required": ["domain"],
+                },
+            },
+        ]
+        if self.premium_sd:
+            defs.append({
+                "name": "check_structured_data",
+                "description": "Validate the JSON-LD blocks on a fetched page. "
+                               "Call fetch_page on the URL first.",
+                "input_schema": url_param,
+            })
+        if self.premium_ps:
+            defs.append({
+                "name": "check_pagespeed",
+                "description": "Run Google PageSpeed Insights (mobile and desktop) on a URL.",
+                "input_schema": url_param,
+            })
+        return defs
+
+    def _need_snapshot(self, url: str) -> dict:
+        if url not in self.snapshots:
+            raise ValueError(f"No snapshot for {url}. Call fetch_page with this exact URL first.")
+        return self.snapshots[url]
+
+    def run(self, name: str, args: dict):
+        if name == "fetch_page":
+            from core.browser import fetch_page
+            url = args["url"]
+            snap = fetch_page(url)
+            self.snapshots[url] = snap
+            return {
+                "final_url": snap.get("final_url"),
+                "status_code": snap.get("status_code"),
+                "title": snap.get("title"),
+                "meta_description": snap.get("meta_description"),
+                "h1s": snap.get("h1s"),
+                "canonical": snap.get("canonical"),
+                "link_count": len(snap.get("raw_links") or []),
+                "json_ld_count": len(snap.get("json_ld_blocks") or []),
+            }
+        if name == "check_links":
+            from core.linkchecker import check_links
+            snap = self._need_snapshot(args["url"])
+            return check_links(snap.get("raw_links") or [], snap.get("final_url") or args["url"])
+        if name == "check_ai_crawlability":
+            from modules.ai_crawlability import check_domain
+            return check_domain(args["domain"])
+        if name == "check_structured_data" and self.premium_sd:
+            snap = self._need_snapshot(args["url"])
+            return self.premium_sd(snap.get("json_ld_blocks") or [])
+        if name == "check_pagespeed" and self.premium_ps:
+            return self.premium_ps(args["url"], self.pagespeed_key)
+        raise ValueError(f"Unknown tool: {name}")
+
+
+# ---------------------------------------------------------------------------
+# Agent loop
+# ---------------------------------------------------------------------------
+
+def _slug(url: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", url.lower()).strip("-")[:60]
+
+
+def _run_tool(tools: _Tools, block, sentry_sdk) -> tuple[str, bool]:
+    """Run one tool_use block inside an execute_tool span. Returns (content, is_error)."""
+    args_json = json.dumps(block.input, ensure_ascii=False)
+    with sentry_sdk.start_span(
+        name=f"execute_tool {block.name}",
+        attributes={
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.agent.name": AGENT_NAME,
+            "gen_ai.tool.name": block.name,
+            "gen_ai.tool.call.arguments": args_json,
+        },
+    ) as span:
+        try:
+            result = tools.run(block.name, block.input)
+            content = json.dumps(result, ensure_ascii=False, default=str)
+            span.set_attribute("gen_ai.tool.call.result", content[:_RESULT_PREVIEW_CHARS])
+            return content, False
+        except Exception as exc:
+            span.status = "error"
+            span.set_attribute("sentry.status.message", repr(exc))
+            span.set_attribute("error.type", type(exc).__name__)
+            return f"Tool error: {exc}", True
+
+
+def audit_url(url: str) -> dict:
+    """Audit one URL with the tool loop. Returns the result dict plus an _agent stats block."""
+    import sentry_sdk
+    import sentry_sdk.ai
+
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        raise EnvironmentError("ANTHROPIC_API_KEY is not set.")
+
+    client = anthropic.Anthropic(api_key=api_key)
+    tools = _Tools()
+    tool_defs = tools.definitions()
+
+    sentry_sdk.ai.set_conversation_id(f"audit_{_slug(url)}_{int(time.time())}")
+
+    messages = [{"role": "user", "content": f"Audit this URL: {url}"}]
+    stats = {"turns": 0, "tool_calls": 0, "tool_errors": 0,
+             "input_tokens": 0, "output_tokens": 0, "stop": None}
+    started = time.monotonic()
+
+    with sentry_sdk.start_span(
+        name=f"invoke_agent {AGENT_NAME}",
+        attributes={
+            "sentry.op": "gen_ai.invoke_agent",
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": AGENT_NAME,
+            "gen_ai.request.model": MODEL,
+            "seo.url": url,
+            "gen_ai.input.messages": json.dumps(
+                [{"role": "user", "parts": [{"type": "text", "content": messages[0]["content"]}]}]
+            ),
+        },
+    ) as agent_span:
+        final_text = None
+        while stats["turns"] < MAX_TURNS:
+            stats["turns"] += 1
+            try:
+                msg = client.messages.create(
+                    model=MODEL,
+                    max_tokens=MAX_TOKENS,
+                    system=_SYSTEM,
+                    tools=tool_defs,
+                    messages=messages,
+                )
+            except anthropic.APIError as exc:
+                stats["stop"] = "api_error"
+                agent_span.status = "error"
+                agent_span.set_attribute("error.type", type(exc).__name__)
+                result = _error_result({"url": url}, str(exc))
+                break
+
+            stats["input_tokens"] += msg.usage.input_tokens
+            stats["output_tokens"] += msg.usage.output_tokens
+            messages.append({"role": "assistant", "content": msg.content})
+
+            tool_uses = [b for b in msg.content if b.type == "tool_use"]
+            if msg.stop_reason == "tool_use" and tool_uses:
+                results = []
+                for block in tool_uses:
+                    content, is_error = _run_tool(tools, block, sentry_sdk)
+                    stats["tool_calls"] += 1
+                    stats["tool_errors"] += int(is_error)
+                    results.append({"type": "tool_result", "tool_use_id": block.id,
+                                    "content": content, "is_error": is_error})
+                messages.append({"role": "user", "content": results})
+                continue
+
+            stats["stop"] = msg.stop_reason
+            final_text = "".join(b.text for b in msg.content if b.type == "text")
+            break
+        else:
+            stats["stop"] = "turn_limit"
+
+        if final_text is not None:
+            try:
+                result = json.loads(_strip_fences(final_text))
+            except json.JSONDecodeError as exc:
+                stats["stop"] = "bad_json"
+                result = _error_result({"url": url}, f"Invalid JSON from agent: {exc}")
+        elif stats["stop"] == "turn_limit":
+            result = _error_result({"url": url}, f"Agent hit the {MAX_TURNS}-turn limit")
+
+        if stats["stop"] not in ("end_turn",):
+            agent_span.status = "error"
+            agent_span.set_attribute("error.type", stats["stop"] or "unknown")
+
+        stats["seconds"] = round(time.monotonic() - started, 2)
+        for k in ("turns", "tool_calls", "tool_errors"):
+            agent_span.set_attribute(f"seo.{k}", stats[k])
+        agent_span.set_attribute("seo.stop", stats["stop"] or "unknown")
+        agent_span.set_attribute("gen_ai.output.messages", json.dumps(
+            [{"role": "assistant", "parts": [{"type": "text", "content": json.dumps(result)[:_RESULT_PREVIEW_CHARS]}]}]
+        ))
+
+    result["audited_at"] = datetime.now(timezone.utc).isoformat()
+    result["_agent"] = stats
+    return result
+
+
+def run(urls: list[str]) -> list[dict]:
+    from core.tracing import init_sentry, flush
+
+    tracing_on = init_sentry()
+    print(f"[agent-audit] model={MODEL} tracing={'on' if tracing_on else 'off'}")
+
+    out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agent-runs")
+    os.makedirs(out_dir, exist_ok=True)
+
+    results = []
+    for url in urls:
+        res = audit_url(url)
+        s = res["_agent"]
+        print(f"{url} -> stop={s['stop']} turns={s['turns']} tools={s['tool_calls']} "
+              f"tool_errors={s['tool_errors']} in={s['input_tokens']} out={s['output_tokens']} "
+              f"{s['seconds']}s")
+        results.append(res)
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    path = os.path.join(out_dir, f"{stamp}.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=2, ensure_ascii=False)
+    print(f"[agent-audit] saved {path}")
+    flush()
+    return results
+
+
+if __name__ == "__main__":
+    run(sys.argv[1:] or ["https://dev.to/dannwaneri"])

@@ -617,6 +617,14 @@ def main() -> None:
         _run_ai_crawlability(sys.argv[2:])
         return
 
+    if len(sys.argv) > 1 and sys.argv[1] == "agent-audit":
+        if len(sys.argv) < 3:
+            print("Usage: python main.py agent-audit URL [URL ...]")
+            sys.exit(1)
+        from core.audit_agent import run as agent_run
+        agent_run(sys.argv[2:])
+        return
+
     parser = argparse.ArgumentParser(
         description="SEO audit agent",
         formatter_class=argparse.RawDescriptionHelpFormatter,

@@ -28,7 +28,7 @@ from urllib.parse import urlparse
 
 import anthropic
 
-from core.extractor import MODEL, _strip_fences, _error_result
+from core.extractor import MODEL, _error_result
 
 AGENT_NAME = "seo-audit-agent"
 MAX_TURNS = 8
@@ -39,21 +39,8 @@ _SYSTEM = """\
 You are an SEO auditor. You get one URL. Use the tools to inspect it, then \
 give your verdict. Call fetch_page first; the other page tools need it.
 
-When you are done, reply with ONLY a JSON object, no prose and no markdown \
-fences, that matches this schema:
-
-{
-  "url": "string",
-  "final_url": "string",
-  "status_code": 200,
-  "title": { "value": "string or null", "length": 0, "status": "PASS or FAIL" },
-  "description": { "value": "string or null", "length": 0, "status": "PASS or FAIL" },
-  "h1": { "count": 0, "value": "string or null", "status": "PASS or FAIL" },
-  "canonical": { "value": "string or null", "status": "PASS or FAIL" },
-  "flags": ["array of string descriptions of issues"],
-  "checks_run": ["names of the tools you used"],
-  "human_review": false
-}
+When you are done, hand in the audit by calling the submit_audit tool. \
+That call is the only output that counts: text replies are ignored.
 
 PASS/FAIL rules:
 - title: FAIL if null/empty OR length > 60 characters
@@ -68,6 +55,57 @@ PASS/FAIL rules:
 # ---------------------------------------------------------------------------
 # Tools
 # ---------------------------------------------------------------------------
+
+_FIELD = {
+    "type": "object",
+    "properties": {
+        "value": {"type": ["string", "null"]},
+        "length": {"type": "integer"},
+        "status": {"type": "string", "enum": ["PASS", "FAIL"]},
+    },
+    "required": ["value", "status"],
+}
+
+# v3: the final answer is a tool call, so there is no room for a sentence
+# before the JSON (v1/v2 lost every run to "Here is the full audit result:").
+SUBMIT_TOOL = {
+    "name": "submit_audit",
+    "description": "Hand in the finished audit. Call this exactly once, as your last step.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "url": {"type": "string"},
+            "final_url": {"type": ["string", "null"]},
+            "status_code": {"type": ["integer", "null"]},
+            "title": _FIELD,
+            "description": _FIELD,
+            "h1": {
+                "type": "object",
+                "properties": {
+                    "count": {"type": "integer"},
+                    "value": {"type": ["string", "null"]},
+                    "status": {"type": "string", "enum": ["PASS", "FAIL"]},
+                },
+                "required": ["count", "status"],
+            },
+            "canonical": {
+                "type": "object",
+                "properties": {
+                    "value": {"type": ["string", "null"]},
+                    "status": {"type": "string", "enum": ["PASS", "FAIL"]},
+                },
+                "required": ["value", "status"],
+            },
+            "flags": {"type": "array", "items": {"type": "string"},
+                      "description": "One entry per issue found with any tool"},
+            "checks_run": {"type": "array", "items": {"type": "string"},
+                           "description": "Names of the tools you used"},
+            "human_review": {"type": "boolean"},
+        },
+        "required": ["url", "status_code", "title", "description", "h1",
+                     "canonical", "flags", "checks_run", "human_review"],
+    },
+}
 
 class _Tools:
     """Tool implementations for one URL. Holds the fetched snapshots."""
@@ -133,6 +171,7 @@ class _Tools:
                 "description": "Run Google PageSpeed Insights (mobile and desktop) on a URL.",
                 "input_schema": url_param,
             })
+        defs.append(SUBMIT_TOOL)
         return defs
 
     def _need_snapshot(self, url: str) -> dict:
@@ -260,6 +299,24 @@ def audit_url(url: str) -> dict:
             messages.append({"role": "assistant", "content": msg.content})
 
             tool_uses = [b for b in msg.content if b.type == "tool_use"]
+            submit = next((b for b in tool_uses if b.name == "submit_audit"), None)
+            if submit is not None:
+                with sentry_sdk.start_span(
+                    name="execute_tool submit_audit",
+                    attributes={
+                        "sentry.op": "gen_ai.execute_tool",
+                        "gen_ai.operation.name": "execute_tool",
+                        "gen_ai.agent.name": AGENT_NAME,
+                        "gen_ai.tool.name": "submit_audit",
+                        "gen_ai.tool.call.arguments": json.dumps(submit.input, ensure_ascii=False)[:_RESULT_PREVIEW_CHARS],
+                    },
+                ):
+                    result = dict(submit.input)
+                stats["tool_calls"] += 1
+                stats["stop"] = "submitted"
+                stats["ignored_tools_with_submit"] = len(tool_uses) - 1
+                break
+
             if msg.stop_reason == "tool_use" and tool_uses:
                 results = []
                 for block in tool_uses:
@@ -278,15 +335,15 @@ def audit_url(url: str) -> dict:
             stats["stop"] = "turn_limit"
 
         if final_text is not None:
-            try:
-                result = json.loads(_strip_fences(final_text))
-            except json.JSONDecodeError as exc:
-                stats["stop"] = "bad_json"
-                result = _error_result({"url": url}, f"Invalid JSON from agent: {exc}")
+            # v3: a text reply means the model never called submit_audit.
+            # Do not try to rescue JSON from the prose; count it as a failure.
+            stats["stop"] = "no_submit"
+            agent_span.set_attribute("seo.final_text", final_text[:_RESULT_PREVIEW_CHARS])
+            result = _error_result({"url": url}, "Agent replied with text instead of calling submit_audit")
         elif stats["stop"] == "turn_limit":
             result = _error_result({"url": url}, f"Agent hit the {MAX_TURNS}-turn limit")
 
-        if stats["stop"] not in ("end_turn",):
+        if stats["stop"] != "submitted":
             agent_span.status = "error"
             agent_span.set_attribute("error.type", stats["stop"] or "unknown")
 

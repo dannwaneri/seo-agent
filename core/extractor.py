@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import anthropic
 
-MODEL = "claude-sonnet-4-20250514"
+MODEL = "claude-sonnet-4-6"
 
 _SYSTEM = """\
 You are an SEO auditor. Given a page snapshot, return ONLY a JSON object — \

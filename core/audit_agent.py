@@ -28,7 +28,7 @@ from urllib.parse import urlparse
 
 import anthropic
 
-from core.extractor import MODEL, _error_result
+from core.extractor import MODEL
 
 AGENT_NAME = "seo-audit-agent"
 MAX_TURNS = 8
@@ -42,70 +42,73 @@ give your verdict. Call fetch_page first; the other page tools need it.
 When you are done, hand in the audit by calling the submit_audit tool. \
 That call is the only output that counts: text replies are ignored.
 
-PASS/FAIL rules:
-- title: FAIL if null/empty OR length > 60 characters
-- description: FAIL if null/empty OR length > 160 characters
-- h1: FAIL if count == 0 OR count > 1
-- canonical: FAIL if null/empty
+The code measures title, description, H1 and canonical from fetch_page and \
+applies the PASS/FAIL rules itself. Do not report lengths or statuses.
+
 - flags: one entry per issue you found with any tool
 - human_review: true if status_code >= 400 or a tool failed\
 """
+
+# v4: PASS/FAIL rules live in code. v3 had the model count characters and it
+# got the title length wrong in 23 of 24 audits (always by +1 to +2).
+TITLE_MAX = 60
+DESCRIPTION_MAX = 160
 
 
 # ---------------------------------------------------------------------------
 # Tools
 # ---------------------------------------------------------------------------
 
-_FIELD = {
-    "type": "object",
-    "properties": {
-        "value": {"type": ["string", "null"]},
-        "length": {"type": "integer"},
-        "status": {"type": "string", "enum": ["PASS", "FAIL"]},
-    },
-    "required": ["value", "status"],
-}
-
 # v3: the final answer is a tool call, so there is no room for a sentence
 # before the JSON (v1/v2 lost every run to "Here is the full audit result:").
+# v4: the model only submits its judgment; measured fields come from code.
 SUBMIT_TOOL = {
     "name": "submit_audit",
     "description": "Hand in the finished audit. Call this exactly once, as your last step.",
     "input_schema": {
         "type": "object",
         "properties": {
-            "url": {"type": "string"},
-            "final_url": {"type": ["string", "null"]},
-            "status_code": {"type": ["integer", "null"]},
-            "title": _FIELD,
-            "description": _FIELD,
-            "h1": {
-                "type": "object",
-                "properties": {
-                    "count": {"type": "integer"},
-                    "value": {"type": ["string", "null"]},
-                    "status": {"type": "string", "enum": ["PASS", "FAIL"]},
-                },
-                "required": ["count", "status"],
-            },
-            "canonical": {
-                "type": "object",
-                "properties": {
-                    "value": {"type": ["string", "null"]},
-                    "status": {"type": "string", "enum": ["PASS", "FAIL"]},
-                },
-                "required": ["value", "status"],
-            },
             "flags": {"type": "array", "items": {"type": "string"},
                       "description": "One entry per issue found with any tool"},
             "checks_run": {"type": "array", "items": {"type": "string"},
                            "description": "Names of the tools you used"},
             "human_review": {"type": "boolean"},
         },
-        "required": ["url", "status_code", "title", "description", "h1",
-                     "canonical", "flags", "checks_run", "human_review"],
+        "required": ["flags", "checks_run", "human_review"],
     },
 }
+
+
+def _agent_error(url: str, reason: str) -> dict:
+    """Failed run: no measured fields, one flag naming the agent (not the old extractor)."""
+    return {**measured_fields(url, None), "flags": [f"Agent error: {reason}"],
+            "checks_run": [], "human_review": True}
+
+
+def measured_fields(url: str, snap: dict | None) -> dict:
+    """Title/description/H1/canonical with lengths and PASS/FAIL, from the browser snapshot."""
+    if not snap:
+        err = {"value": None, "status": "ERROR"}
+        return {"url": url, "final_url": None, "status_code": None,
+                "title": {**err, "length": 0}, "description": {**err, "length": 0},
+                "h1": {"count": 0, "value": None, "status": "ERROR"}, "canonical": err}
+    title = snap.get("title") or None
+    desc = snap.get("meta_description") or None
+    h1s = snap.get("h1s") or []
+    canonical = snap.get("canonical") or None
+    tl, dl = len(title or ""), len(desc or "")
+    return {
+        "url": url,
+        "final_url": snap.get("final_url"),
+        "status_code": snap.get("status_code"),
+        "title": {"value": title, "length": tl,
+                  "status": "FAIL" if tl == 0 or tl > TITLE_MAX else "PASS"},
+        "description": {"value": desc, "length": dl,
+                        "status": "FAIL" if dl == 0 or dl > DESCRIPTION_MAX else "PASS"},
+        "h1": {"count": len(h1s), "value": h1s[0] if h1s else None,
+               "status": "PASS" if len(h1s) == 1 else "FAIL"},
+        "canonical": {"value": canonical, "status": "PASS" if canonical else "FAIL"},
+    }
 
 class _Tools:
     """Tool implementations for one URL. Holds the fetched snapshots."""
@@ -291,7 +294,7 @@ def audit_url(url: str) -> dict:
                 stats["stop"] = "api_error"
                 agent_span.status = "error"
                 agent_span.set_attribute("error.type", type(exc).__name__)
-                result = _error_result({"url": url}, str(exc))
+                result = _agent_error(url, str(exc))
                 break
 
             stats["input_tokens"] += msg.usage.input_tokens
@@ -311,7 +314,8 @@ def audit_url(url: str) -> dict:
                         "gen_ai.tool.call.arguments": json.dumps(submit.input, ensure_ascii=False)[:_RESULT_PREVIEW_CHARS],
                     },
                 ):
-                    result = dict(submit.input)
+                    snap = next(iter(tools.snapshots.values()), None)
+                    result = {**measured_fields(url, snap), **dict(submit.input)}
                 stats["tool_calls"] += 1
                 stats["stop"] = "submitted"
                 stats["ignored_tools_with_submit"] = len(tool_uses) - 1
@@ -339,9 +343,9 @@ def audit_url(url: str) -> dict:
             # Do not try to rescue JSON from the prose; count it as a failure.
             stats["stop"] = "no_submit"
             agent_span.set_attribute("seo.final_text", final_text[:_RESULT_PREVIEW_CHARS])
-            result = _error_result({"url": url}, "Agent replied with text instead of calling submit_audit")
+            result = _agent_error(url, "Agent replied with text instead of calling submit_audit")
         elif stats["stop"] == "turn_limit":
-            result = _error_result({"url": url}, f"Agent hit the {MAX_TURNS}-turn limit")
+            result = _agent_error(url, f"Agent hit the {MAX_TURNS}-turn limit")
 
         if stats["stop"] != "submitted":
             agent_span.status = "error"

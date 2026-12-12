@@ -261,6 +261,11 @@ def audit_url(url: str) -> dict:
 
     sentry_sdk.ai.set_conversation_id(f"audit_{_slug(url)}_{int(time.time())}")
 
+    # v5: the model has no clock. Without this line it called 2025 and 2026
+    # dates "future" in 13 of 38 v4 audits.
+    today = datetime.now(timezone.utc).date().isoformat()
+    system_prompt = f"Today's date is {today} (UTC).\n\n{_SYSTEM}"
+
     messages = [{"role": "user", "content": f"Audit this URL: {url}"}]
     stats = {"turns": 0, "tool_calls": 0, "tool_errors": 0,
              "input_tokens": 0, "output_tokens": 0, "stop": None}
@@ -274,6 +279,7 @@ def audit_url(url: str) -> dict:
             "gen_ai.agent.name": AGENT_NAME,
             "gen_ai.request.model": MODEL,
             "seo.url": url,
+            "seo.today": today,
             "gen_ai.input.messages": json.dumps(
                 [{"role": "user", "parts": [{"type": "text", "content": messages[0]["content"]}]}]
             ),
@@ -286,7 +292,7 @@ def audit_url(url: str) -> dict:
                 msg = client.messages.create(
                     model=MODEL,
                     max_tokens=MAX_TOKENS,
-                    system=_SYSTEM,
+                    system=system_prompt,
                     tools=tool_defs,
                     messages=messages,
                 )

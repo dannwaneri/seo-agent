@@ -348,6 +348,30 @@ def audit_url(url: str) -> dict:
             agent_span.set_attribute("error.type", stats["stop"] or "unknown")
 
         stats["seconds"] = round(time.monotonic() - started, 2)
+
+        # Measurement only: compare what the model reported with what the
+        # browser actually saw, so length errors are countable in Sentry.
+        snap = next(iter(tools.snapshots.values()), None)
+        if snap and stats["stop"] == "submitted":
+            truth = {
+                "title_length": len(snap.get("title") or ""),
+                "description_length": len(snap.get("meta_description") or ""),
+                "h1_count": len(snap.get("h1s") or []),
+            }
+            reported = {
+                "title_length": (result.get("title") or {}).get("length"),
+                "description_length": (result.get("description") or {}).get("length"),
+                "h1_count": (result.get("h1") or {}).get("count"),
+            }
+            wrong = [k for k in truth if reported[k] != truth[k]]
+            stats["truth"], stats["reported"], stats["wrong_fields"] = truth, reported, wrong
+            for k in truth:
+                agent_span.set_attribute(f"seo.true.{k}", truth[k])
+                if reported[k] is not None:
+                    agent_span.set_attribute(f"seo.reported.{k}", reported[k])
+            agent_span.set_attribute("seo.wrong_field_count", len(wrong))
+            agent_span.set_attribute("seo.flag_count", len(result.get("flags") or []))
+
         for k in ("turns", "tool_calls", "tool_errors"):
             agent_span.set_attribute(f"seo.{k}", stats[k])
         agent_span.set_attribute("seo.stop", stats["stop"] or "unknown")

@@ -3,7 +3,7 @@
 import asyncio
 import logging
 import sys
-from urllib.parse import urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 
 import httpx
 
@@ -30,6 +30,22 @@ def _same_domain(link: str, final_url: str) -> bool:
         return link_parsed.netloc.lower() == page_host
     except Exception:
         return False
+
+
+def _resolve(link: str, final_url: str) -> str:
+    """Turn a raw href into an absolute URL without its #fragment.
+
+    Hrefs come straight from the page, so internal links are often relative
+    ("/about"). Without this step _same_domain drops them for having no scheme.
+    Anchors, mailto: and javascript: links are returned unchanged so that
+    _same_domain still rejects them.
+    """
+    if not link:
+        return link
+    stripped = link.strip()
+    if stripped.lower().startswith(("#", "mailto:", "javascript:", "tel:", "data:")):
+        return stripped
+    return urldefrag(urljoin(final_url, stripped))[0]
 
 
 async def _check_link(client: httpx.AsyncClient, url: str) -> tuple[str, bool]:
@@ -67,7 +83,9 @@ def check_links(raw_links: list[str], final_url: str) -> dict:
             "capped": bool
         }
     """
-    same_domain = [link for link in raw_links if _same_domain(link, final_url)]
+    resolved = [_resolve(link, final_url) for link in raw_links]
+    # dict.fromkeys keeps the page order and drops duplicates (e.g. /about and /about#team)
+    same_domain = list(dict.fromkeys(link for link in resolved if _same_domain(link, final_url)))
 
     capped = len(same_domain) > CAP
     if capped:
@@ -140,6 +158,24 @@ if __name__ == "__main__":
         assert result["capped"] is True, "capped should be True"
         print("PASS\n")
 
+    elif mode == "relative":
+        # Acceptance test 4: relative links are resolved against the page URL
+        resolved = [
+            _resolve(x, "https://example.com/blog/post")
+            for x in ["/about", "contact", "../pricing", "/about#team", "#top", "mailto:a@b.c"]
+        ]
+        print("Test: relative")
+        print(resolved)
+        assert resolved[:4] == [
+            "https://example.com/about",
+            "https://example.com/blog/contact",
+            "https://example.com/pricing",
+            "https://example.com/about",
+        ], resolved
+        same = [u for u in resolved if _same_domain(u, "https://example.com/blog/post")]
+        assert len(dict.fromkeys(same)) == 3, same
+        print("PASS\n")
+
     else:
-        print(f"Unknown mode: {mode}. Use: filter | broken | cap")
+        print(f"Unknown mode: {mode}. Use: filter | broken | cap | relative")
         sys.exit(1)

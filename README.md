@@ -10,8 +10,24 @@ Everything is open source.
 
 ---
 
+## Agent Audit (traced with Sentry)
+
+`agent-audit` is a tool-using version of the audit. Claude (`claude-sonnet-4-6`) runs a bounded loop of at most 8 turns. It calls page-checking tools and hands in its result through a `submit_audit` tool. Python measures the title, description, H1 and canonical itself, so Claude does not count characters.
+
+```bash
+python main.py agent-audit https://example.com/ https://example.com/about
+```
+
+Results go to `agent-runs/<timestamp>.json`. If `SENTRY_DSN` is set, every run is traced with Sentry Agent Tracing: one `gen_ai.invoke_agent` span per audit, a `gen_ai.chat` span per model call and a `gen_ai.execute_tool` span per tool call. Each run also records the true page values next to the values Claude reported (`seo.true.*`, `seo.reported.*`, `seo.wrong_field_count`).
+
+- Write-up: *link added when the DEV post is published*
+- Raw runs and the script that recomputes every number: [`agent-runs/`](agent-runs/) (`python agent-runs/summarize.py`)
+
+---
+
 ## Table of Contents
 
+- [Agent Audit (traced with Sentry)](#agent-audit-traced-with-sentry)
 - [What It Does](#what-it-does)
 - [Stack](#stack)
 - [Installation](#installation)
@@ -412,6 +428,8 @@ See `core/attestation_setup.py` for the helper module and `run_verifier.py` for 
 | `SMTP_USER` | `--email` | Your email address |
 | `SMTP_PASSWORD` | `--email` | App password recommended |
 | `SMTP_FROM` | `--email` | Sender address |
+| `SENTRY_DSN` | `agent-audit` tracing (optional) | Unset = no tracing. Keep it in `.env`. |
+| `SENTRY_ENVIRONMENT` | `agent-audit` tracing (optional) | Defaults to `dev`. I used one environment per agent version. |
 | `ATTESTATION_LEDGER_DB` | Attestation (optional) | Path to local SQLite ledger. Unset = instrumentation no-ops. |
 | `PSAL_PATH` | Attestation (optional) | Path to `production-safe-agent-loop` clone. Defaults to `~/production-safe-agent-loop`. |
 | `ANTHROPIC_API_KEY_ID` | Attestation (optional) | API key NAME (or `apikey_01...` id) — what billing records use to identify the key. |

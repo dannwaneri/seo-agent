@@ -1,0 +1,116 @@
+"""Recompute every number in the Sentry Agent Tracing post from the raw run files.
+
+Usage:  python agent-runs/summarize.py
+Each JSON file is one batch of `main.py agent-audit` runs. "truth" is what
+Python measured on the page; "reported" is what Claude said.
+"""
+import glob
+import json
+import os
+import statistics
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# Which batch file is which version (one Sentry environment per version).
+VERSIONS = {
+    "20261212T014435Z.json": "pre-sentry",  # before SENTRY_DSN was set
+    "20261212T020155Z.json": "v1",
+    "20261212T022606Z.json": "v2",
+    "20261212T023318Z.json": "v3-test",
+    "20261212T024933Z.json": "v3",
+    "20261212T025333Z.json": "v4-test",
+    "20261212T030728Z.json": "v4",
+    "20261212T032345Z.json": "v5",
+    "20261214T040211Z.json": "demo",
+}
+
+
+def load(version):
+    for name, v in VERSIONS.items():
+        if v == version:
+            return json.load(open(os.path.join(HERE, name), encoding="utf-8"))
+    raise KeyError(version)
+
+
+def ok(r):
+    return r["_agent"].get("stop") == "submitted"
+
+
+def wrong(r, field):
+    a = r["_agent"]
+    t, rep = a.get("truth", {}).get(field), a.get("reported", {}).get(field)
+    return t is not None and rep is not None and t != rep
+
+
+def has_future(r):
+    return any("future" in f.lower() for f in r.get("flags", []))
+
+
+def pct(a, b):
+    return f"{(b - a) / a * 100:+.0f}%"
+
+
+print("== Runs per batch file ==")
+total = 0
+for name, v in VERSIONS.items():
+    n = len(json.load(open(os.path.join(HERE, name), encoding="utf-8")))
+    total += n
+    print(f"  {v:<11} {n:>3}  {name}")
+print(f"  total       {total}")
+
+print("\n== 1. Performance (successful runs) ==")
+print(f"  {'ver':<4} {'ok':>6} {'median in':>10} {'median out':>11} {'median s':>9} {'total in':>9} {'total out':>10}")
+med = {}
+for v in ("v3", "v4", "v5"):
+    runs = load(v)
+    good = [r["_agent"] for r in runs if ok(r)]
+    mi = statistics.median(a["input_tokens"] for a in good)
+    mo = statistics.median(a["output_tokens"] for a in good)
+    ms = statistics.median(a["seconds"] for a in good)
+    med[v] = (mi, mo)
+    ti = sum(a["input_tokens"] for a in good)
+    to = sum(a["output_tokens"] for a in good)
+    print(f"  {v:<4} {len(good):>3}/{len(runs):<2} {mi:>10,.0f} {mo:>11,.0f} {ms:>9.1f} {ti:>9,} {to:>10,}")
+lost_in = sum(r["_agent"]["input_tokens"] for r in load("v3") if not ok(r))
+lost_out = sum(r["_agent"]["output_tokens"] for r in load("v3") if not ok(r))
+print(f"  v3 tokens spent by the 14 lost runs: {lost_in:,} in / {lost_out:,} out")
+print(f"  v3 -> v4 median tokens: in {pct(med['v3'][0], med['v4'][0])}, out {pct(med['v3'][1], med['v4'][1])}")
+
+v2 = load("v2")[0]["_agent"]
+print(f"  v2 -> v3 median input tokens: {pct(v2['input_tokens'], med['v3'][0])}  (v2 is 1 run)")
+
+print("\n== v3 runs lost (network) ==")
+lost = [r for r in load("v3") if not ok(r)]
+timeouts = sum("timed out" in " ".join(r["flags"]).lower() for r in lost)
+print(f"  lost {len(lost)}: {timeouts} timeouts, {len(lost) - timeouts} connection errors")
+
+print("\n== 3. Claude counting characters (v3) ==")
+v3 = [r for r in load("v3") if ok(r)]
+for field in ("title_length", "description_length"):
+    bad = [r for r in v3 if wrong(r, field)]
+    diffs = sorted({r["_agent"]["reported"][field] - r["_agent"]["truth"][field] for r in bad})
+    print(f"  {field:<19} wrong in {len(bad)}/{len(v3)}   reported minus true: {diffs}")
+
+print("\n== v3 vs v4 on the URLs that finished in both ==")
+v3_by = {r["url"]: r for r in v3}
+v4_by = {r["url"]: r for r in load("v4") if ok(r)}
+both = sorted(set(v3_by) & set(v4_by))
+for name, by in (("v3", v3_by), ("v4", v4_by)):
+    n = sum(wrong(by[u], "title_length") or wrong(by[u], "description_length") for u in both)
+    print(f"  {name}: runs with a wrong title or description length: {n}/{len(both)}")
+
+print("\n== 4. 'Future' date flags ==")
+for v in ("v4", "v5"):
+    runs = [r for r in load(v) if ok(r)]
+    audits = sum(has_future(r) for r in runs)
+    flags = sum(sum("future" in f.lower() for f in r["flags"]) for r in runs)
+    print(f"  {v}: {audits}/{len(runs)} audits with a 'future' flag, {flags} such flags")
+print("  (Which v5 'future' flags are still false was checked by hand against each date.)")
+
+print("\n== wrong_field_count per run, by version ==")
+for v in ("v3", "v4", "v5", "demo"):
+    runs = [r for r in load(v) if ok(r)]
+    wf = [len(r["_agent"].get("wrong_fields") or []) for r in runs]
+    print(f"  {v:<5} average {statistics.mean(wf):.2f} over {len(runs)} runs")

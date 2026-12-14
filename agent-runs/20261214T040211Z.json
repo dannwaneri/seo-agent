@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://naija-vpn.com/how-carter-efe-gets-paid",
+    "final_url": "https://naija-vpn.com/how-carter-efe-gets-paid",
+    "status_code": 200,
+    "title": {
+      "value": "How Much Does Carter Efe Make on Twitch? ~₦70M/Month (2026)",
+      "length": 59,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Carter Efe earns ~₦70–84M/month (20,000+ subs). Income breakdown — subscriptions, bits, donations — and how Nigerian streamers receive Twitch payments.",
+      "length": 151,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How Much Does Carter Efe Make on Twitch — and How He Gets Paid",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/how-carter-efe-gets-paid",
+      "status": "PASS"
+    },
+    "flags": [
+      "TITLE_MISMATCH: Page title focuses on 'How Much Does Carter Efe Make on Twitch?' but the URL slug is 'how-carter-efe-gets-paid' — the title/URL intent mismatch may confuse crawlers and weaken keyword focus.",
+      "THIN_INTERNAL_LINKS: Only 7 total links detected on the page, suggesting very sparse internal linking which limits link equity flow and crawl depth.",
+      "ARTICLE_SCHEMA_MISSING_IMAGE: The Article JSON-LD block has no 'image' property, which is required by Google for Article rich-result eligibility.",
+      "ARTICLE_SCHEMA_AUTHOR_TYPE: The Article author is typed as 'Organization' rather than 'Person'; Google recommends a Person entity with a URL for byline-based E-E-A-T signals.",
+      "DATE_FRESHNESS: 'dateModified' in the Article schema is 2026-07-04 — over 5 months ago relative to today (2026-12-14). Content covering current earnings figures should be refreshed more regularly.",
+      "ROBOTS_TXT_TINY: robots.txt is only 67 bytes, which may mean critical crawl directives (e.g. blocking admin paths) are absent — worth manual review."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-14T04:02:11.421103+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5726,
+      "output_tokens": 709,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 23.25,
+      "truth": {
+        "title_length": 59,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 59,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  }
+]

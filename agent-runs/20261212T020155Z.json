@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://dannwaneri.com",
+    "final_url": "https://dannwaneri.com",
+    "status_code": null,
+    "title": {
+      "value": null,
+      "length": 0,
+      "status": "ERROR"
+    },
+    "description": {
+      "value": null,
+      "length": 0,
+      "status": "ERROR"
+    },
+    "h1": {
+      "count": 0,
+      "value": null,
+      "status": "ERROR"
+    },
+    "canonical": {
+      "value": null,
+      "status": "ERROR"
+    },
+    "flags": [
+      "Extractor error: Invalid JSON from agent: Expecting value: line 1 column 1 (char 0)"
+    ],
+    "human_review": true,
+    "audited_at": "2026-12-12T02:01:55.957433+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 2,
+      "tool_errors": 1,
+      "input_tokens": 4612,
+      "output_tokens": 873,
+      "stop": "bad_json",
+      "seconds": 22.75
+    }
+  }
+]

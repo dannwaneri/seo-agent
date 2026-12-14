@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://naija-vpn.com/how-carter-efe-gets-paid",
+    "final_url": "https://naija-vpn.com/how-carter-efe-gets-paid",
+    "status_code": 200,
+    "title": {
+      "value": "How Much Does Carter Efe Make on Twitch? ~₦70M/Month (2026)",
+      "length": 59,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Carter Efe earns ~₦70–84M/month (20,000+ subs). Income breakdown — subscriptions, bits, donations — and how Nigerian streamers receive Twitch payments.",
+      "length": 151,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How Much Does Carter Efe Make on Twitch — and How He Gets Paid",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/how-carter-efe-gets-paid",
+      "status": "PASS"
+    },
+    "flags": [
+      "Article schema: 'author' is typed as Organization, not Person — Google may not display authorship rich results correctly for a named individual entity",
+      "Article schema: 'datePublished' is set to 2026-01-19, which is a future/implausible date and may be treated as an error by search engines",
+      "Very low internal link count (7 total links) — limited internal linking reduces crawl equity and topical authority signals",
+      "No ImageObject structured data present despite the page likely containing images, reducing image rich-result eligibility"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:53:33.008265+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5307,
+      "output_tokens": 538,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 19.21,
+      "truth": {
+        "title_length": 59,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 59,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  }
+]

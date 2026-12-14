@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://dannwaneri.com",
+    "status_code": 200,
+    "final_url": "https://dannwaneri.com/",
+    "title": {
+      "value": "Remote AI Agent Developer | Python, Claude & Cloudflare",
+      "length": 57,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Production-grade AI agents, real-browser SEO tools, cost-efficient Cloudflare solutions. Dogfooded with real results. Remote for international clients.",
+      "length": 151,
+      "status": "PASS"
+    },
+    "h1": {
+      "value": "Daniel Nwaneri",
+      "count": 1,
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/",
+      "status": "PASS"
+    },
+    "flags": [],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:33:18.060824+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 6304,
+      "output_tokens": 657,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 24.57
+    }
+  }
+]

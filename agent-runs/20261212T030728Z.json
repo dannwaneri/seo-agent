@@ -1,0 +1,2202 @@
+[
+  {
+    "url": "https://hashnode.com/@dannwaneri",
+    "final_url": "https://hashnode.com/@dannwaneri",
+    "status_code": 200,
+    "title": {
+      "value": "Daniel Nwaneri (@dannwaneri) | Hashnode",
+      "length": 39,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Python AI Agent Developer | MCP • RAG • Federated Systems | Building NaijaVPN. Read the latest articles by Daniel Nwaneri on Hashnode.",
+      "length": 134,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Daniel Nwaneri",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://hashnode.com/@dannwaneri",
+      "status": "PASS"
+    },
+    "flags": [
+      "STRUCTURED_DATA: ProfilePage schema has 'dateCreated' set to '2026-01-23T08:32:11.519Z', which is a future date — this may confuse crawlers and should be verified/corrected.",
+      "STRUCTURED_DATA: BreadcrumbList second item (@dannwaneri) is missing the 'item' property (URL), making it an incomplete breadcrumb entry.",
+      "STRUCTURED_DATA: WebSite and Organization JSON-LD blocks describe the Hashnode platform generically, not the user profile page — no user-specific WebPage or Article schema is present to reinforce the profile's topical relevance.",
+      "AI_CRAWLABILITY: robots.txt is only 383 bytes — verify it does not inadvertently block crawling of user profile pages (e.g., /@* paths), which would suppress indexing of this profile."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:54:05.153980+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5263,
+      "output_tokens": 588,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 22.36,
+      "truth": {
+        "title_length": 39,
+        "description_length": 134,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 39,
+        "description_length": 134,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://www.freecodecamp.org/news/how-to-build-your-own-claude-code-skill",
+    "final_url": "https://www.freecodecamp.org/news/how-to-build-your-own-claude-code-skill",
+    "status_code": 200,
+    "title": {
+      "value": "How to Build Your Own Claude Code Skill",
+      "length": 39,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Every developer eventually has a workflow they repeat. A way they write commit messages. A checklist they run before opening a pull request. A structure they follow when reviewing code. They do it man",
+      "length": 200,
+      "status": "FAIL"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How to Build Your Own Claude Code Skill",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://www.freecodecamp.org/news/how-to-build-your-own-claude-code-skill/",
+      "status": "PASS"
+    },
+    "flags": [
+      "CANONICAL_MISMATCH: The crawled URL (no trailing slash) differs from the canonical URL (with trailing slash) — may cause duplicate content signals",
+      "SITEMAP_MISSING: sitemap.xml returns 404; reduces crawl discoverability",
+      "LLMS_TXT_MISSING: llms.txt not found; AI crawlers lack structured content guidance",
+      "STRUCTURED_DATA_MAIN_ENTITY: mainEntityOfPage @id points to /news/ (homepage) instead of the article's own URL",
+      "STRUCTURED_DATA_FUTURE_DATE: datePublished and dateModified are set to 2026-03-27, a future date — likely a timezone or CMS misconfiguration"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:54:37.482436+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5604,
+      "output_tokens": 873,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 32.1,
+      "truth": {
+        "title_length": 39,
+        "description_length": 200,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 39,
+        "description_length": 200,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://www.freecodecamp.org/news/how-to-stop-letting-ai-agents-guess-your-requirements",
+    "final_url": "https://www.freecodecamp.org/news/how-to-stop-letting-ai-agents-guess-your-requirements",
+    "status_code": 200,
+    "title": {
+      "value": "How to Stop Letting AI Agents Guess Your Requirements",
+      "length": 53,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "I spent 64% of my weekly Claude budget before Wednesday building a tool designed to reduce Claude usage. That's the kind of irony that deserves its own specification. The tool is spec-writer: a Claude",
+      "length": 200,
+      "status": "FAIL"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How to Stop Letting AI Agents Guess Your Requirements",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://www.freecodecamp.org/news/how-to-stop-letting-ai-agents-guess-your-requirements/",
+      "status": "PASS"
+    },
+    "flags": [
+      "CANONICAL_TRAILING_SLASH_MISMATCH: The crawled URL has no trailing slash (…/how-to-stop-letting-ai-agents-guess-your-requirements) but the canonical tag points to the trailing-slash version (…/how-to-stop-letting-ai-agents-guess-your-requirements/). These should match exactly to avoid any canonicalisation ambiguity.",
+      "META_DESCRIPTION_TRUNCATED: The meta description ends mid-sentence ('…a Claude') suggesting it has been cut off and is incomplete, which reduces click-through appeal in SERPs.",
+      "STRUCTURED_DATA_mainEntityOfPage_INCORRECT: The Article schema's mainEntityOfPage @id points to the site root ('https://www.freecodecamp.org/news/') rather than the canonical URL of this specific article, which is semantically incorrect.",
+      "STRUCTURED_DATA_FUTURE_DATE: datePublished and dateModified are set to '2026-03-24', a date in the future, which may confuse search engines and trigger quality signals.",
+      "SITEMAP_MISSING: freecodecamp.org/sitemap.xml returns a 404. Without a sitemap, crawlers may struggle to discover and index all content efficiently.",
+      "LLMS_TXT_MISSING: No llms.txt file found at freecodecamp.org/llms.txt (404). This emerging standard helps AI crawlers understand site structure and content permissions."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:55:04.045157+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5315,
+      "output_tokens": 791,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 26.39,
+      "truth": {
+        "title_length": 53,
+        "description_length": 200,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 53,
+        "description_length": 200,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://www.freecodecamp.org/news/build-a-production-rag-system-with-cloudflare-workers-handbook",
+    "final_url": "https://www.freecodecamp.org/news/build-a-production-rag-system-with-cloudflare-workers-handbook",
+    "status_code": 200,
+    "title": {
+      "value": "How to Build a Production RAG System with Cloudflare Workers – a Handbook for Devs",
+      "length": 82,
+      "status": "FAIL"
+    },
+    "description": {
+      "value": "Most RAG tutorials show you a working demo and call it done. You copy the code, it runs locally, and then you try to put it in production and everything falls apart. This tutorial is different. I run ",
+      "length": 200,
+      "status": "FAIL"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How to Build a Production RAG System with Cloudflare Workers – a Handbook for Devs",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://www.freecodecamp.org/news/build-a-production-rag-system-with-cloudflare-workers-handbook/",
+      "status": "PASS"
+    },
+    "flags": [
+      "CANONICAL_MISMATCH: The crawled URL lacks a trailing slash (…-handbook) but the canonical tag points to the version with a trailing slash (…-handbook/). These should match to avoid duplicate-content signals.",
+      "META_DESCRIPTION_TRUNCATED: The meta description is cut off mid-sentence ('I run '), indicating it exceeds the recommended length and will be truncated in SERPs.",
+      "STRUCTURED_DATA_mainEntityOfPage: The Article schema's mainEntityOfPage @id points to the site root ('https://www.freecodecamp.org/news/') rather than the canonical URL of this specific article, weakening entity association.",
+      "STRUCTURED_DATA_DATE_FUTURE: datePublished and dateModified are set to '2026-03-18', a future date, which may confuse crawlers and cause indexing anomalies.",
+      "NO_SITEMAP: sitemap.xml returns a 404 for the domain freecodecamp.org, reducing crawl efficiency and discoverability.",
+      "NO_LLMS_TXT: llms.txt is missing (404), so AI crawlers have no structured guidance on how to index this site's content."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:55:30.528501+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5397,
+      "output_tokens": 744,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 26.31,
+      "truth": {
+        "title_length": 82,
+        "description_length": 200,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 82,
+        "description_length": 200,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://www.freecodecamp.org/news/author/dannwaneri/",
+    "final_url": "https://www.freecodecamp.org/news/author/dannwaneri/",
+    "status_code": 200,
+    "title": {
+      "value": "Daniel Nwaneri - freeCodeCamp.org",
+      "length": 33,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Full-stack developer from Port Harcourt, Nigeria, specializing in edge computing and AI integration. I write comprehensive, production-focused tutorials based on real-world experience — sharing not just what works, but what fails and why. My articles include complete working code, actual performance metrics, and lessons learned from running systems at scale. Passionate about Cloudflare Workers, RAG systems, serverless architecture, and building cost-effective solutions that scale globally.   https://dannwaneri.com/",
+      "length": 520,
+      "status": "FAIL"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Daniel Nwaneri",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://www.freecodecamp.org/news/author/dannwaneri/",
+      "status": "PASS"
+    },
+    "flags": [
+      "META_DESCRIPTION: Too long — the meta description exceeds the recommended ~160-character limit (the current description is significantly over-length, including a raw URL appended at the end)",
+      "STRUCTURED_DATA: Person schema 'description' field mirrors the meta description verbatim and also contains a raw URL appended inline — not a clean, structured value",
+      "STRUCTURED_DATA: 'mainEntityOfPage' points to the site root (https://www.freecodecamp.org/news/) instead of the author page URL itself, which is semantically incorrect for an author profile page",
+      "AI_CRAWLABILITY: llms.txt is missing (404) — no AI/LLM crawl guidance provided for the domain",
+      "AI_CRAWLABILITY: sitemap.xml is missing at the root domain (freecodecamp.org/sitemap.xml returns 404) — may hinder crawl discovery"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:55:54.640606+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 4983,
+      "output_tokens": 640,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 23.93,
+      "truth": {
+        "title_length": 33,
+        "description_length": 520,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 33,
+        "description_length": 520,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dev.to/dannwaneri/the-gatekeeping-panic-what-ai-actually-threatens-in-software-development-5b9l",
+    "final_url": "https://dev.to/dannwaneri/the-gatekeeping-panic-what-ai-actually-threatens-in-software-development-5b9l",
+    "status_code": 200,
+    "title": {
+      "value": "The Gatekeeping Panic: What AI Actually Threatens in Software Development - DEV Community",
+      "length": 89,
+      "status": "FAIL"
+    },
+    "description": {
+      "value": "\"If you use AI, you're not a real developer.\"  Same energy as every gatekeeping panic before it:... Tagged with ai, career, productivity, codenewbie.",
+      "length": 149,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "The Gatekeeping Panic: What AI Actually Threatens in Software Development",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dev.to/dannwaneri/the-gatekeeping-panic-what-ai-actually-threatens-in-software-development-5b9l",
+      "status": "PASS"
+    },
+    "flags": [
+      "sitemap.xml returns 404 on dev.to — search engine crawlers and AI bots cannot discover articles via a root-level sitemap, impacting indexability across all dev.to-hosted pages including this article"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_structured_data",
+      "check_links"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:56:21.549045+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 15663,
+      "output_tokens": 928,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 26.73,
+      "truth": {
+        "title_length": 89,
+        "description_length": 149,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 89,
+        "description_length": 149,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dev.to/dannwaneri/i-built-a-production-rag-system-for-5month-most-alternatives-cost-100-200-21hj",
+    "final_url": "https://dev.to/dannwaneri/i-built-a-production-rag-system-for-5month-most-alternatives-cost-100-200-21hj",
+    "status_code": 200,
+    "title": {
+      "value": "I Built a Production RAG System for $5/month (Most Alternatives Cost $100-200+) - DEV Community",
+      "length": 95,
+      "status": "FAIL"
+    },
+    "description": {
+      "value": "TL;DR   I deployed a semantic search system on Cloudflare's edge that costs $5-10/month... Tagged with webdev, ai, cloudflare, architecture.",
+      "length": 140,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "I Built a Production RAG System for $5/month (Most Alternatives Cost $100-200+)",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dev.to/dannwaneri/i-built-a-production-rag-system-for-5month-most-alternatives-cost-100-200-21hj",
+      "status": "PASS"
+    },
+    "flags": [
+      "sitemap.xml returns a 404 HTML page instead of a valid XML sitemap on dev.to, which may hinder crawler discovery of this article and other pages on the domain"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:56:44.597711+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 24163,
+      "output_tokens": 803,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 22.88,
+      "truth": {
+        "title_length": 95,
+        "description_length": 140,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 95,
+        "description_length": 140,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dannwaneri.com/",
+    "final_url": "https://dannwaneri.com/",
+    "status_code": 200,
+    "title": {
+      "value": "Remote AI Agent Developer | Python, Claude & Cloudflare",
+      "length": 55,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Production-grade AI agents, real-browser SEO tools, cost-efficient Cloudflare solutions. Dogfooded with real results. Remote for international clients.",
+      "length": 151,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Daniel Nwaneri",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/",
+      "status": "PASS"
+    },
+    "flags": [],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:56:59.498062+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5249,
+      "output_tokens": 400,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 14.72,
+      "truth": {
+        "title_length": 55,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 55,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dannwaneri.com/ai-agents/",
+    "final_url": "https://dannwaneri.com/ai-agents/",
+    "status_code": 200,
+    "title": {
+      "value": "AI Agent Developer for Hire | Python, Claude API",
+      "length": 48,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Python AI agent developer for hire. Tool-use agents, MCP servers, and RAG pipelines with Claude API. Tiered cost routing, browser automation, production-ready.",
+      "length": 159,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "AI Agent Developer for Hire",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/ai-agents/",
+      "status": "PASS"
+    },
+    "flags": [
+      "Structured data: Service schema is missing recommended properties (offers, areaServed, priceRange) that could improve rich-result eligibility",
+      "Structured data: sameAs array omits LinkedIn — adding it would strengthen entity authority signals for the Person node",
+      "robots.txt is only 70 bytes; verify it includes a Sitemap: directive pointing to https://dannwaneri.com/sitemap.xml"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:57:19.708042+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 4648,
+      "output_tokens": 724,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 20.03,
+      "truth": {
+        "title_length": 48,
+        "description_length": 159,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 48,
+        "description_length": 159,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dannwaneri.com/seo-automation/",
+    "final_url": "https://dannwaneri.com/seo-automation/",
+    "status_code": 200,
+    "title": {
+      "value": "Python SEO Audit Agent | Cannibalization & Orphan Pages",
+      "length": 55,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Python SEO audit agent built with Playwright and Claude API. Detects cannibalization, orphan pages, and position 4–20 quick wins. Open source, runs locally.",
+      "length": 156,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Python SEO Audit Agent",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/seo-automation/",
+      "status": "PASS"
+    },
+    "flags": [],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:57:40.536232+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5193,
+      "output_tokens": 727,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 20.65,
+      "truth": {
+        "title_length": 55,
+        "description_length": 156,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 55,
+        "description_length": 156,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dannwaneri.com/cloudflare-automation/",
+    "final_url": "https://dannwaneri.com/cloudflare-automation/",
+    "status_code": 200,
+    "title": {
+      "value": "Cloudflare Workers Developer for Hire | Remote",
+      "length": 46,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Cloudflare Workers developer for hire, remote. Production Workers APIs, Pages, D1 databases, KV storage, Vectorize RAG, and MCP servers — deployed, not demos.",
+      "length": 158,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Cloudflare Workers Developer for Hire",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/cloudflare-automation/",
+      "status": "PASS"
+    },
+    "flags": [],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:57:59.411087+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 4690,
+      "output_tokens": 691,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 18.7,
+      "truth": {
+        "title_length": 46,
+        "description_length": 158,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 46,
+        "description_length": 158,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dannwaneri.com/mcp-servers/",
+    "final_url": "https://dannwaneri.com/mcp-servers/",
+    "status_code": 200,
+    "title": {
+      "value": "MCP Server on Cloudflare Workers | Daniel Nwaneri",
+      "length": 49,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "MCP servers on Cloudflare Workers — edge-deployed, stateless, no infrastructure. Live: vectorize-mcp-worker (100k+ docs) and edge-context-mode (open source).",
+      "length": 157,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "MCP Server on Cloudflare Workers",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/mcp-servers/",
+      "status": "PASS"
+    },
+    "flags": [],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:58:13.777754+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 4701,
+      "output_tokens": 404,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 14.19,
+      "truth": {
+        "title_length": 49,
+        "description_length": 157,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 49,
+        "description_length": 157,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dannwaneri.com/hire-python-developer/",
+    "final_url": "https://dannwaneri.com/hire-python-developer/",
+    "status_code": 200,
+    "title": {
+      "value": "Hire a Freelance SciPy & Python Developer | Daniel Nwaneri",
+      "length": 58,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Freelance Python developer for hire — SciPy, matplotlib, aiohttp, Cloudflare Workers, pandas, AI agents with the Claude API. Remote. Production code.",
+      "length": 149,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Hire a Freelance Python Developer",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/hire-python-developer/",
+      "status": "PASS"
+    },
+    "flags": [
+      "Title tag emphasises 'SciPy & Python Developer' while H1 reads 'Freelance Python Developer' — primary keyword focus is inconsistent between the two, which may dilute topical signals for the target query."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:58:34.228962+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5103,
+      "output_tokens": 665,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 20.28,
+      "truth": {
+        "title_length": 58,
+        "description_length": 149,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 58,
+        "description_length": 149,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/",
+    "final_url": "https://naija-vpn.com/",
+    "status_code": 200,
+    "title": {
+      "value": "NaijaVPN - Get Paid Internationally in Nigeria",
+      "length": 46,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Receive international payments as a Nigerian freelancer. Learn how Carter Efe gets paid, plus step-by-step guides for Cleva, Geegpay & Payoneer. Free tools.",
+      "length": 156,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How Nigerian Creators Get Paid from International Platforms",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/",
+      "status": "PASS"
+    },
+    "flags": [
+      "Brand/domain mismatch: domain name 'naija-vpn.com' implies a VPN service but the site content is about international payment guides for Nigerian freelancers, creating potential user and crawler confusion",
+      "H1 and Title tag misalignment: H1 reads 'How Nigerian Creators Get Paid from International Platforms' while the title is 'NaijaVPN - Get Paid Internationally in Nigeria' — they target different angles and weaken keyword focus",
+      "Article schema uses a future datePublished (2025-12-31) and a far-future dateModified (2026-05-07), which can mislead crawlers and reduce content credibility",
+      "FinancialService schema uses an incomplete foundingDate format '2025-12' — schema.org requires ISO 8601 full date format (YYYY-MM-DD)",
+      "Article schema publisher.logo points to a .svg file (favicon.svg) — Google recommends a raster image (PNG/JPEG) of at least 600x60px for the Article publisher logo property"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:59:02.011932+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5708,
+      "output_tokens": 976,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 27.61,
+      "truth": {
+        "title_length": 46,
+        "description_length": 156,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 46,
+        "description_length": 156,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/creator-platform-payments-nigeria",
+    "final_url": "https://naija-vpn.com/creator-platform-payments-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "Twitch, YouTube & TikTok: Creator Payments Nigeria 2026",
+      "length": 55,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Nigerian creators on Twitch, YouTube & TikTok all get paid via a virtual dollar account (Cleva or Geegpay). How each platform pays + what you need.",
+      "length": 147,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How Nigerian Creators Get Paid Online in 2026",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/creator-platform-payments-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "Low internal/external link count (19 total links) — consider adding more contextual internal links to improve crawl equity and topical authority",
+      "robots.txt is very small (67 bytes) — verify it is not inadvertently blocking important sections of the site"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:59:22.658375+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5460,
+      "output_tokens": 689,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 20.47,
+      "truth": {
+        "title_length": 55,
+        "description_length": 147,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 55,
+        "description_length": 147,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/twitch-sub-to-naira",
+    "final_url": "https://naija-vpn.com/twitch-payments-nigeria#calculator",
+    "status_code": 301,
+    "title": {
+      "value": "1 Twitch Sub = ₦1,500 Nigeria (Tier 1, 2 & 3 Prices 2026)",
+      "length": 57,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Twitch Tier 1 sub costs ₦1,500 on desktop, ₦9,000 on iOS/Android in Nigeria. Streamers earn ₦3,450–₦4,830 per sub. 2026 rates, calculator & payout guide.",
+      "length": 153,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Twitch in Nigeria 2026 — Sub Prices & How Streamers Get Paid",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/twitch-payments-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "301 REDIRECT: /twitch-sub-to-naira permanently redirects to /twitch-payments-nigeria#calculator — the audited URL is not the canonical destination; any link equity passed through this redirect may be diluted and the slug itself is not being directly indexed.",
+      "CANONICAL MISMATCH WITH REDIRECT TARGET: The canonical tag points to https://naija-vpn.com/twitch-payments-nigeria (no fragment), but the 301 redirect lands on the #calculator fragment URL. While fragments are ignored by crawlers, the redirect chain adds unnecessary complexity.",
+      "URL REDIRECT CHAIN: The original URL /twitch-sub-to-naira is a 301 redirect — if this slug is being used in outreach or internal links it should ideally be consolidated or the redirect confirmed as permanent and intentional.",
+      "H1 / TITLE MISMATCH: The page title focuses on sub cost ('1 Twitch Sub = ₦1,500 Nigeria') while the H1 is broader ('Twitch in Nigeria 2026 — Sub Prices & How Streamers Get Paid'). Greater keyword alignment between the two would strengthen topical focus.",
+      "LOW INTERNAL LINK COUNT: Only 17 links detected on the page, which may indicate limited internal linking to/from related content — a missed opportunity to distribute link equity and improve crawlability across the site."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T02:59:45.929806+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5643,
+      "output_tokens": 721,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 23.09,
+      "truth": {
+        "title_length": 57,
+        "description_length": 153,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 57,
+        "description_length": 153,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/twitch-payments-nigeria",
+    "final_url": "https://naija-vpn.com/twitch-payments-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "1 Twitch Sub = ₦1,500 Nigeria (Tier 1, 2 & 3 Prices 2026)",
+      "length": 57,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Twitch Tier 1 sub costs ₦1,500 on desktop, ₦9,000 on iOS/Android in Nigeria. Streamers earn ₦3,450–₦4,830 per sub. 2026 rates, calculator & payout guide.",
+      "length": 153,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Twitch in Nigeria 2026 — Sub Prices & How Streamers Get Paid",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/twitch-payments-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "TITLE_KEYWORD_MISMATCH: Title ('1 Twitch Sub = ₦1,500 Nigeria (Tier 1, 2 & 3 Prices 2026)') and H1 ('Twitch in Nigeria 2026 — Sub Prices & How Streamers Get Paid') cover different primary angles — the title leads with price/currency while the H1 broadens to streamer payments; aligning these more closely could strengthen topical focus.",
+      "THIN_INTERNAL_LINKS: Only 17 total links detected on the page, suggesting limited internal linking to related content (e.g. VPN guides, other Nigeria payment topics), which reduces crawl depth and topical authority signals.",
+      "ROBOTS_TXT_SMALL: robots.txt is only 67 bytes, indicating it may be near-empty with no sitemap declaration or structured crawl directives beyond a bare minimum."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:00:06.967003+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 6001,
+      "output_tokens": 623,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 20.86,
+      "truth": {
+        "title_length": 57,
+        "description_length": 153,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 57,
+        "description_length": 153,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/youtube-payments-nigeria",
+    "final_url": "https://naija-vpn.com/youtube-payments-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "Does YouTube Pay Nigerians? AdSense & Setup 2026",
+      "length": 48,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "YouTube pays Nigerians via AdSense — $0.50–$2 CPM for local content, $3–$8 for diaspora. Receive with Cleva or Geegpay. Setup guide + fees.",
+      "length": 139,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How Nigerians Get Paid on YouTube (AdSense to Nigerian Bank)",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/youtube-payments-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "Low internal link count (11 total links) — limited internal linking may reduce crawl equity and topical authority signals",
+      "Sitemap is very small (3,828 bytes) — suggests few pages indexed, which may limit site authority and crawl depth",
+      "robots.txt is minimal (67 bytes) — may need review to ensure important sections are not accidentally blocked or unaddressed"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:00:27.620572+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 6030,
+      "output_tokens": 662,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 20.48,
+      "truth": {
+        "title_length": 48,
+        "description_length": 139,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 48,
+        "description_length": 139,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/tiktok-payments-nigeria",
+    "final_url": "https://naija-vpn.com/tiktok-payments-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "Does TikTok Pay Nigerians? Creativity Program 2026",
+      "length": 50,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "TikTok pays Nigerians through the Creativity Program. Nigerian creators use virtual dollar accounts (Cleva or Geegpay) to receive payments. Full setup guide.",
+      "length": 157,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Does TikTok Pay Nigerians? Yes — Here's How the Creativity Program Works",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/tiktok-payments-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "LOW_LINK_COUNT: Only 12 links found on the page, which may indicate thin internal linking and missed opportunities to distribute PageRank or guide users to related content.",
+      "ROBOTS_TXT_SMALL: robots.txt is only 67 bytes, suggesting it may be a near-empty file with minimal crawl directives — worth reviewing to ensure bots are properly guided.",
+      "TITLE_YEAR_DEPENDENCY: Title contains '2026' which will require manual updating to stay accurate and avoid appearing stale as time passes."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:00:45.353665+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5260,
+      "output_tokens": 536,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 17.56,
+      "truth": {
+        "title_length": 50,
+        "description_length": 157,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 50,
+        "description_length": 157,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/twitch-payout-problems-nigeria",
+    "final_url": "https://naija-vpn.com/twitch-payout-problems-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "Twitch Payout Problems Nigeria 2026 — How to Fix",
+      "length": 48,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Domiciliary accounts failing, ACH delays, PayPal workarounds — the 7 Twitch payout problems Nigerian streamers face in 2026 and how to fix each one.",
+      "length": 148,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Twitch Payout Problems Nigerians Face in 2026 (and How to Fix Them)",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/twitch-payout-problems-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "CONTENT: Title references '2026' — may become stale and require annual updates to stay accurate and competitive",
+      "CONTENT: HowTo schema covers only 3 steps, but the article describes 7 payout problems — schema is incomplete relative to page content",
+      "THIN_SCHEMA: HowTo step objects are missing the optional but recommended 'url' and 'image' properties, reducing rich-result eligibility",
+      "CRAWLABILITY: robots.txt is only 67 bytes — verify it is not accidentally blocking important sections of the site",
+      "INTERNAL_LINKS: Only 12 total links detected on the page — consider adding more internal links to related content to improve crawl depth and topical authority"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:01:17.205990+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5257,
+      "output_tokens": 584,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 31.67,
+      "truth": {
+        "title_length": 48,
+        "description_length": 148,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 48,
+        "description_length": 148,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/how-carter-efe-gets-paid",
+    "final_url": "https://naija-vpn.com/how-carter-efe-gets-paid",
+    "status_code": 200,
+    "title": {
+      "value": "How Much Does Carter Efe Make on Twitch? ~₦70M/Month (2026)",
+      "length": 59,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Carter Efe earns ~₦70–84M/month (20,000+ subs). Income breakdown — subscriptions, bits, donations — and how Nigerian streamers receive Twitch payments.",
+      "length": 151,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How Much Does Carter Efe Make on Twitch — and How He Gets Paid",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/how-carter-efe-gets-paid",
+      "status": "PASS"
+    },
+    "flags": [
+      "TITLE_MISMATCH: Page title references '2026' as a future/speculative year in a date bracket — may appear misleading or inaccurate to users and search engines if content is not genuinely updated for 2026.",
+      "H1_TITLE_MISMATCH: The H1 ('How Much Does Carter Efe Make on Twitch — and How He Gets Paid') diverges from the title tag ('How Much Does Carter Efe Make on Twitch? ~₦70M/Month (2026)') — consider aligning them more closely for consistency.",
+      "LOW_LINK_COUNT: Only 7 links detected on the page, which is very low; insufficient internal linking reduces crawlability and topical authority signals.",
+      "ARTICLE_SCHEMA_AUTHOR_TYPE: The Article schema uses '@type: Organization' for the author field — Google recommends '@type: Person' for article authors; using Organization may reduce eligibility for author-related rich results.",
+      "ARTICLE_SCHEMA_MISSING_IMAGE: The Article JSON-LD block has no 'image' property, which is required by Google for Article rich results eligibility.",
+      "ARTICLE_SCHEMA_MISSING_URL: The Article JSON-LD block does not include a 'url' property pointing to the canonical URL of the page.",
+      "ROBOTS_TXT_SMALL: robots.txt is only 67 bytes — verify it contains meaningful directives and is not missing disallow rules or sitemap references."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:01:39.792022+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5675,
+      "output_tokens": 750,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 22.4,
+      "truth": {
+        "title_length": 59,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 59,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/cleva-vs-geegpay",
+    "final_url": "https://naija-vpn.com/cleva-vs-geegpay",
+    "status_code": 200,
+    "title": {
+      "value": "Cleva vs Geegpay 2026: Which Dollar Account Wins?",
+      "length": 49,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Cleva vs Geegpay (now Raenest) — tested for Nigerian creators. Cleva wins for Twitch ACH; Raenest for Upwork, Fiverr & multi-currency. Full fee breakdown.",
+      "length": 154,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Cleva vs Geegpay (Now Raenest): Which is Best for Nigerian Creators?",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/cleva-vs-geegpay",
+      "status": "PASS"
+    },
+    "flags": [
+      "H1 mismatch with title: Title is 'Cleva vs Geegpay 2026: Which Dollar Account Wins?' but H1 is 'Cleva vs Geegpay (Now Raenest): Which is Best for Nigerian Creators?' — these should be aligned for stronger topical consistency.",
+      "Schema Article headline does not match the page H1 or title: headline is 'Cleva vs Geegpay (Raenest): Complete Comparison for Nigerian Creators', which differs from both — inconsistency may confuse crawlers.",
+      "Schema 'author' is typed as Organization but Article schema best practice recommends Person for bylined articles; using Organization is acceptable only if the publisher is the author, but should be reviewed.",
+      "datePublished (2026-01-19) is a future-looking date — if the content was actually published earlier, this may be inaccurate and could affect freshness signals.",
+      "robots.txt is very small (67 bytes) — verify it is not accidentally blocking important sections of the site."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:02:05.133771+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5165,
+      "output_tokens": 664,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 25.16,
+      "truth": {
+        "title_length": 49,
+        "description_length": 154,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 49,
+        "description_length": 154,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/virtual-dollar-cards-nigeria",
+    "final_url": "https://naija-vpn.com/virtual-dollar-cards-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "Best Virtual Dollar Cards for Nigerian Streamers 2026",
+      "length": 53,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Best virtual dollar cards for Nigerian streamers: Grey & Geegpay (Raenest) receive + spend; Cleva is receive-only; Chipper Cash is spend-only. Fee comparison.",
+      "length": 158,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Best Virtual Dollar Cards for Nigerian Streamers 2026",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/virtual-dollar-cards-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "Article schema datePublished is set to a future date (2026-05-13), which may confuse crawlers about content freshness",
+      "Article schema dateModified is identical to datePublished — no update history reflected",
+      "Article JSON-LD is missing the recommended 'image' property, reducing rich result eligibility",
+      "Article JSON-LD is missing a 'publisher' entity, which Google recommends for Article structured data",
+      "Low total link count (13) — limited internal linking may reduce crawl depth and topical authority signals"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:02:29.770041+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5080,
+      "output_tokens": 918,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 24.46,
+      "truth": {
+        "title_length": 53,
+        "description_length": 158,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 53,
+        "description_length": 158,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/payoneer-nigeria",
+    "final_url": "https://naija-vpn.com/payoneer-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "Payoneer Nigeria & Grey App — Which Dollar Account to Use",
+      "length": 57,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Payoneer vs Grey vs Cleva vs Geegpay for Nigerian freelancers. Compare fees, speed, and platform support to pick the right dollar account.",
+      "length": 138,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Payoneer Nigeria & Grey App — Which Dollar Account Actually Fits Your Use Case",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/payoneer-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "STRUCTURED DATA MISSING: No JSON-LD blocks found on the page. Adding Article or FAQPage schema would improve rich-result eligibility.",
+      "TITLE / H1 MISMATCH: The page title ('Payoneer Nigeria & Grey App — Which Dollar Account to Use') and the H1 ('Payoneer Nigeria & Grey App — Which Dollar Account Actually Fits Your Use Case') differ. Keeping them closely aligned improves relevance signals.",
+      "LOW INTERNAL LINK COUNT: Only 7 links detected on the page. A thin internal link profile limits crawl depth and topical authority distribution across the site."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:02:46.600605+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 4560,
+      "output_tokens": 549,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 16.65,
+      "truth": {
+        "title_length": 57,
+        "description_length": 138,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 57,
+        "description_length": 138,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/invoice-in-dollars-nigeria",
+    "final_url": "https://naija-vpn.com/invoice-in-dollars-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "How to Create a Dollar Invoice in Nigeria (Free Tool)",
+      "length": 53,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Nigerian freelancers can invoice clients in USD, GBP, or EUR. How to create a dollar invoice and receive payment into a virtual dollar account — free tool.",
+      "length": 155,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How to Create a Dollar Invoice in Nigeria",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/invoice-in-dollars-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "LOW INTERNAL LINK COUNT: Only 8 links found on the page, which is very low and may limit crawlability and topical authority signals.",
+      "THIN STRUCTURED DATA: HowToStep items lack 'url' and 'image' properties, which are recommended by Google to enhance rich result eligibility.",
+      "ROBOTS.TXT IS VERY SMALL (67 bytes): The robots.txt file is unusually small and may not be adequately configured to guide crawlers."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:03:02.561043+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 4870,
+      "output_tokens": 518,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 15.78,
+      "truth": {
+        "title_length": 53,
+        "description_length": 155,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 53,
+        "description_length": 155,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/fiverr-upwork-payment-nigeria",
+    "final_url": "https://naija-vpn.com/fiverr-upwork-payment-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "How to Receive Fiverr & Upwork Payments in Nigeria",
+      "length": 50,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Nigerian freelancers on Fiverr and Upwork can receive payments via Payoneer, Cleva, or Geegpay. Fastest and cheapest withdrawal method for each platform.",
+      "length": 153,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How to Receive Fiverr & Upwork Payments in Nigeria",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/fiverr-upwork-payment-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "No structured data (JSON-LD) found on the page — adding Article, BreadcrumbList, or FAQPage schema would improve rich-result eligibility"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:03:18.105810+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5043,
+      "output_tokens": 482,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 15.37,
+      "truth": {
+        "title_length": 50,
+        "description_length": 153,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 50,
+        "description_length": 153,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/best-vpn-nigeria",
+    "final_url": "https://naija-vpn.com/best-vpn-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "Best VPN for Nigeria 2026 — Tested on MTN, Airtel, Glo",
+      "length": 54,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Best VPNs for Nigeria 2026, tested on MTN, Airtel, Glo & 9mobile. NordVPN, Surfshark, ProtonVPN compared by speed, Naira price, and availability.",
+      "length": 145,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Best VPN for Nigeria in 2026",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/best-vpn-nigeria",
+      "status": "PASS"
+    },
+    "flags": [],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:03:35.972635+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5186,
+      "output_tokens": 598,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 17.69,
+      "truth": {
+        "title_length": 54,
+        "description_length": 145,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 54,
+        "description_length": 145,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/cheapest-vpn-nigeria",
+    "final_url": "https://naija-vpn.com/cheapest-vpn-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "Cheapest VPN for Nigeria 2026 — Free & Under ₦3,000/Month",
+      "length": 57,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Cheapest VPNs for Nigeria 2026: ProtonVPN (free forever), Windscribe (free 10GB/mo), Surfshark (~₦3,100/mo 2-yr plan). Tested on MTN, Airtel, Glo.",
+      "length": 146,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Cheapest VPN for Nigeria 2026",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/cheapest-vpn-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "STRUCTURED_DATA: Article schema is missing 'image' property, which is required by Google's Article rich result guidelines",
+      "STRUCTURED_DATA: Article schema is missing 'publisher' property (Organization with logo), recommended for rich results eligibility",
+      "STRUCTURED_DATA: 'datePublished' (2026-05-26) is a future date — this may confuse crawlers or trigger quality signals if the content was actually published earlier",
+      "AI_CRAWLABILITY: robots.txt is only 67 bytes — likely minimal/near-empty; verify it is not accidentally blocking important paths or is too sparse to be useful",
+      "THIN_LINK_GRAPH: Only 15 links found on the page — consider adding more internal links to related content to strengthen site architecture and crawl depth"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:03:54.553635+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 4749,
+      "output_tokens": 583,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 18.4,
+      "truth": {
+        "title_length": 57,
+        "description_length": 146,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 57,
+        "description_length": 146,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/vpn-for-android-nigeria",
+    "final_url": "https://naija-vpn.com/vpn-for-android-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "Best VPN for Android Nigeria 2026 — Free & Paid",
+      "length": 47,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Best VPN apps for Android in Nigeria: NordVPN and Surfshark (paid), ProtonVPN (free). Safe APK downloads, best protocol for MTN, and battery-saving tips.",
+      "length": 153,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Best VPN for Android in Nigeria 2026",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/vpn-for-android-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "MINOR: Title tag wording differs slightly from H1 — title is 'Best VPN for Android Nigeria 2026 — Free & Paid' while H1 is 'Best VPN for Android in Nigeria 2026' (missing 'in' and subtitle in H1); consider aligning for consistency",
+      "MINOR: robots.txt is very small (67 bytes) — verify it contains correct crawl directives and is not accidentally blocking important sections of the site",
+      "MINOR: Only 17 links on the page — low internal linking; consider adding more contextual internal links to related content (e.g. ISP-specific or paid VPN comparison pages) to improve crawl depth and topical authority",
+      "MINOR: llms.txt exists and is served but should be reviewed to ensure AI-visible content accurately reflects the site's scope and offerings"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:04:15.762143+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5422,
+      "output_tokens": 613,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 21.03,
+      "truth": {
+        "title_length": 47,
+        "description_length": 153,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 47,
+        "description_length": 153,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/vpn-for-mtn-nigeria",
+    "final_url": "https://naija-vpn.com/best-vpn-nigeria",
+    "status_code": 301,
+    "title": {
+      "value": "Best VPN for Nigeria 2026 — Tested on MTN, Airtel, Glo",
+      "length": 54,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Best VPNs for Nigeria 2026, tested on MTN, Airtel, Glo & 9mobile. NordVPN, Surfshark, ProtonVPN compared by speed, Naira price, and availability.",
+      "length": 145,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Best VPN for Nigeria in 2026",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/best-vpn-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "301 REDIRECT: The audited URL /vpn-for-mtn-nigeria permanently redirects to /best-vpn-nigeria — the original URL returns no content of its own, passing all link equity through a redirect chain.",
+      "REDIRECT DESTINATION MISMATCH: The slug /vpn-for-mtn-nigeria targets MTN-specific intent, but the destination page /best-vpn-nigeria targets a broader 'best VPN for Nigeria' query. Users arriving via the MTN-specific URL may experience lower relevance.",
+      "LOW LINK COUNT: The final page has only 19 internal/external links, which is low for a comparison-style article and may limit crawl depth and topical authority signals.",
+      "NO llms.txt CONCERN: llms.txt exists (1,548 bytes) but is unusually small — likely minimal content that may not adequately guide AI crawlers about the site's structure or content permissions."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:04:46.129990+00:00",
+    "_agent": {
+      "turns": 5,
+      "tool_calls": 8,
+      "tool_errors": 2,
+      "input_tokens": 10482,
+      "output_tokens": 825,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 30.19,
+      "truth": {
+        "title_length": 54,
+        "description_length": 145,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 54,
+        "description_length": 145,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/nordvpn-nigeria-review",
+    "final_url": "https://naija-vpn.com/nordvpn-nigeria-review",
+    "status_code": 200,
+    "title": {
+      "value": "NordVPN Nigeria Review 2026 — MTN & Airtel Tested",
+      "length": 49,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "NordVPN Nigeria review 2026: Lagos server, tested on MTN and Airtel. Speeds, pricing in Naira, how to pay, and who it's best for in Nigeria.",
+      "length": 140,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "NordVPN Nigeria Review 2026",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/nordvpn-nigeria-review",
+      "status": "PASS"
+    },
+    "flags": [
+      "LOW LINK COUNT: Only 13 links found on the page, which is very low for a review article — internal linking to related content and external authoritative sources appears minimal.",
+      "AGGREGATE RATING RATINGCOUNT is 1: The Review schema's aggregateRating uses ratingCount=1, which is not meaningful as an aggregate rating and may be flagged by Google's structured data guidelines as misleading.",
+      "AFFILIATE URL in Product schema: The 'url' field for the reviewed Product points directly to an affiliate tracking link (go.nordvpn.net) rather than the canonical product URL, which may cause structured data validation warnings.",
+      "FUTURE datePublished: The Review schema declares datePublished as 2026-05-26, which is a future date relative to typical audit timing — search engines may treat this as suspicious or ignore the date signal."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:05:06.281288+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 6145,
+      "output_tokens": 593,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 19.98,
+      "truth": {
+        "title_length": 49,
+        "description_length": 140,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 49,
+        "description_length": 140,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/data-saver",
+    "final_url": "https://naija-vpn.com/data-saver",
+    "status_code": 200,
+    "title": {
+      "value": "NaijaVPN Data Saver — MTN, Airtel, Glo & 9mobile",
+      "length": 48,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Free Android app that saves up to 40% of your mobile data on MTN, Airtel, Glo and 9mobile. Built-in ad blocker, real-time data monitor, and battery saver.",
+      "length": 154,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Make Your MTN, Airtel, Glo & 9mobile Data Last Longer",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/data-saver",
+      "status": "PASS"
+    },
+    "flags": [
+      "STRUCTURED_DATA: SoftwareApplication schema is missing recommended 'aggregateRating' property — reduces eligibility for rich results in Google Search",
+      "STRUCTURED_DATA: SoftwareApplication schema is missing recommended 'downloadUrl' property — recommended by Google for app rich results",
+      "STRUCTURED_DATA: SoftwareApplication schema is missing recommended 'screenshot' or 'image' property — may limit rich result appearance",
+      "ROBOTS_TXT: robots.txt is only 67 bytes — verify it is not overly restrictive or missing important crawl directives"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:05:38.309061+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5240,
+      "output_tokens": 826,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 31.85,
+      "truth": {
+        "title_length": 48,
+        "description_length": 154,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 48,
+        "description_length": 154,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/save-mobile-data-nigeria",
+    "final_url": "https://naija-vpn.com/save-mobile-data-nigeria",
+    "status_code": 200,
+    "title": {
+      "value": "How to Save Mobile Data in Nigeria (2026 Guide)",
+      "length": 47,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Practical tips to make your data last longer on MTN, Airtel, Glo, and 9mobile. Includes a free app that saves up to 40% by blocking ads before they download.",
+      "length": 157,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "How to Save Mobile Data in Nigeria",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/save-mobile-data-nigeria",
+      "status": "PASS"
+    },
+    "flags": [
+      "Article schema 'author' is typed as Organization — Google recommends Person for the author field on Article schema to qualify for rich results",
+      "datePublished in Article schema is set to a future date (2026-05-06), which may mislead crawlers about content freshness and trustworthiness",
+      "H1 ('How to Save Mobile Data in Nigeria') does not match the title tag ('How to Save Mobile Data in Nigeria (2026 Guide)') — keyword consistency between title and H1 is a best practice",
+      "Article schema headline ('How to Save Mobile Data in Nigeria (MTN, Airtel, Glo, 9mobile)') differs from both the title tag and H1, creating three inconsistent variations of the page title across key signals"
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:06:01.610468+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5605,
+      "output_tokens": 843,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 23.12,
+      "truth": {
+        "title_length": 47,
+        "description_length": 157,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 47,
+        "description_length": 157,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/about",
+    "final_url": "https://naija-vpn.com/about",
+    "status_code": 200,
+    "title": {
+      "value": "About NaijaVPN - Nigerian Invoice & Payment Tools",
+      "length": 49,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "NaijaVPN is a Nigerian-owned SaaS company providing invoice tools and payment guides for freelancers. Based in Port Harcourt, Rivers State.",
+      "length": 139,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "About NaijaVPN",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/about",
+      "status": "PASS"
+    },
+    "flags": [
+      "WARN: Page title contains 'Nigerian Invoice & Payment Tools' — the site name is 'NaijaVPN' but the product focus (invoice/payment tools) may confuse users who expect VPN-related content, suggesting a possible brand/content mismatch.",
+      "WARN: Organization schema uses foundingDate '2025-12' — a month-only partial date is non-standard; Schema.org expects full ISO 8601 dates (e.g. 2025-12-01).",
+      "WARN: AboutPage schema dateModified is set to '2026-05-07', which is a future date and may be flagged as invalid or suspicious by search engines.",
+      "WARN: robots.txt is present but very small (67 bytes) — verify it is not accidentally blocking important sections of the site.",
+      "INFO: Only 8 links detected on the page — low internal linking may limit crawl depth and PageRank distribution across the site."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:06:20.475329+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 4743,
+      "output_tokens": 602,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 18.69,
+      "truth": {
+        "title_length": 49,
+        "description_length": 139,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 49,
+        "description_length": 139,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://naija-vpn.com/privacy",
+    "final_url": "https://naija-vpn.com/privacy",
+    "status_code": 200,
+    "title": {
+      "value": "Privacy Policy - NaijaVPN",
+      "length": 25,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "NaijaVPN privacy policy. We only collect invoice data, not passwords or payment information.",
+      "length": 92,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Privacy Policy",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://naija-vpn.com/privacy",
+      "status": "PASS"
+    },
+    "flags": [
+      "JSON-LD datePublished (2025-12-31) is set in the future, which may confuse crawlers and search engines.",
+      "JSON-LD dateModified (2026-05-07) is set in the future, which may confuse crawlers and search engines."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_links",
+      "check_structured_data",
+      "check_ai_crawlability"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:06:38.355625+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 4534,
+      "output_tokens": 631,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 17.7,
+      "truth": {
+        "title_length": 25,
+        "description_length": 92,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 25,
+        "description_length": 92,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dannwaneri.com/",
+    "final_url": "https://dannwaneri.com/",
+    "status_code": 200,
+    "title": {
+      "value": "Remote AI Agent Developer | Python, Claude & Cloudflare",
+      "length": 55,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Production-grade AI agents, real-browser SEO tools, cost-efficient Cloudflare solutions. Dogfooded with real results. Remote for international clients.",
+      "length": 151,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Daniel Nwaneri",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/",
+      "status": "PASS"
+    },
+    "flags": [],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:06:53.297747+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5249,
+      "output_tokens": 399,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 14.77,
+      "truth": {
+        "title_length": 55,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 55,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dannwaneri.com/",
+    "final_url": "https://dannwaneri.com/",
+    "status_code": 200,
+    "title": {
+      "value": "Remote AI Agent Developer | Python, Claude & Cloudflare",
+      "length": 55,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Production-grade AI agents, real-browser SEO tools, cost-efficient Cloudflare solutions. Dogfooded with real results. Remote for international clients.",
+      "length": 151,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Daniel Nwaneri",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/",
+      "status": "PASS"
+    },
+    "flags": [
+      "SEO: H1 tag ('Daniel Nwaneri') is a name/brand only — does not include target keywords (e.g., 'AI Agent Developer'). Consider aligning it with the page's primary keyword theme.",
+      "SEO: Title and H1 mismatch — the title targets 'Remote AI Agent Developer | Python, Claude & Cloudflare' while the H1 is just 'Daniel Nwaneri'. These should be thematically consistent.",
+      "CONTENT: 'ProfessionalService' schema type may be semantically imprecise for a solo freelancer/developer. 'Person' + 'Service' is already covered; consider whether 'LocalBusiness' or 'Consultant' is a better fit to avoid schema ambiguity."
+    ],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:07:13.498593+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5258,
+      "output_tokens": 578,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 20.02,
+      "truth": {
+        "title_length": 55,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 55,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  },
+  {
+    "url": "https://dannwaneri.com/",
+    "final_url": "https://dannwaneri.com/",
+    "status_code": 200,
+    "title": {
+      "value": "Remote AI Agent Developer | Python, Claude & Cloudflare",
+      "length": 55,
+      "status": "PASS"
+    },
+    "description": {
+      "value": "Production-grade AI agents, real-browser SEO tools, cost-efficient Cloudflare solutions. Dogfooded with real results. Remote for international clients.",
+      "length": 151,
+      "status": "PASS"
+    },
+    "h1": {
+      "count": 1,
+      "value": "Daniel Nwaneri",
+      "status": "PASS"
+    },
+    "canonical": {
+      "value": "https://dannwaneri.com/",
+      "status": "PASS"
+    },
+    "flags": [],
+    "checks_run": [
+      "fetch_page",
+      "check_ai_crawlability",
+      "check_links",
+      "check_structured_data"
+    ],
+    "human_review": false,
+    "audited_at": "2026-12-12T03:07:28.143298+00:00",
+    "_agent": {
+      "turns": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "input_tokens": 5243,
+      "output_tokens": 395,
+      "stop": "submitted",
+      "ignored_tools_with_submit": 0,
+      "seconds": 14.47,
+      "truth": {
+        "title_length": 55,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "reported": {
+        "title_length": 55,
+        "description_length": 151,
+        "h1_count": 1
+      },
+      "wrong_fields": []
+    }
+  }
+]

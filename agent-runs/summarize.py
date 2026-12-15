@@ -1,8 +1,9 @@
-"""Recompute every number in the Sentry Agent Tracing post from the raw run files.
+"""Recompute the main tables in the Sentry Agent Tracing post from the raw run files.
 
 Usage:  python agent-runs/summarize.py
 Each JSON file is one batch of `main.py agent-audit` runs. "truth" is what
-Python measured on the page; "reported" is what Claude said.
+Python measured on the page; "reported" is the value in the final audit
+(written by Claude in v3, by code from v4). Costs and span times are in Sentry.
 """
 import glob
 import json

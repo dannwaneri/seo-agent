@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO agent audit replay</title>
+<meta name="description" content="Saved audits from seo-agent. See the length Claude reported next to the true length, and count the characters yourself.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#22272b);--ink:light-dark(#0b0d0e,#f1f3f4);--soft:light-dark(#4a545b,#aab4ba);--line:light-dark(#b3bcc3,#3b434a);--red:light-dark(#d41f13,#ff5a4c);--onred:light-dark(#fff,#16191c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num,.tabs button{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 12px;max-width:20ch;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(24px,3.4vw,48px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;margin-top:24px;gap:8px}
+.tabs button{min-height:48px;padding:8px 18px;background:none;border:2px solid var(--ink);font-size:16px}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin:14px 0 10px}
+.grid button{height:44px;border:2px solid var(--line);background:var(--panel);font-size:14px;padding:0}
+.grid .bad{background:var(--red);border-color:var(--red);color:var(--onred)}
+.grid [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:1px;font-weight:600;z-index:1}
+.panel{background:var(--panel)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end}
+.url{overflow-wrap:anywhere;color:var(--soft)}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0;border-block:2px solid var(--ink)}
+.read div{padding:12px 12px 14px 0}.read div+div{border-left:1px solid var(--line);padding-left:16px}
+.read span{display:block;color:var(--soft);font-size:15px;line-height:1.3}
+.num{font-size:clamp(40px,8vw,92px);line-height:1;font-variant-numeric:tabular-nums}
+.off .err{color:var(--red)}
+.cells{display:flex;flex-wrap:wrap;gap:22px 2px;margin:30px 0 12px;padding:0;list-style:none}
+.cells li{width:26px;height:34px;display:grid;place-items:center;background:var(--bg);position:relative;font-size:17px}
+.cells li[data-n]::before{content:attr(data-n);position:absolute;top:-19px;font-size:13px;color:var(--soft)}
+.cells .ghost{background:none;border:2px dashed var(--red);color:var(--red);font-weight:600}
+.cells .miss{background:var(--red);color:var(--onred)}
+.say{font-size:18px;min-height:3.1em}
+.flags{padding-left:20px;margin:0;max-width:80ch}.flags li{margin-bottom:8px;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 0}dd{margin:0;font-variant-numeric:tabular-nums}
+.note p+p{margin-top:12px}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Claude got 23 of 24 title lengths wrong</h1>
+<p>These are saved audits from seo-agent. Choose one, and count the characters yourself. This page replays old runs; it does not start a new audit.</p>
+<div class="tabs" id="versions" role="group" aria-label="Agent version"></div>
+<div class="grid" id="audits" role="group" aria-label="Audits"></div>
+<p id="summary" aria-live="polite"></p>
+</div></header>
+<main>
+<section class="band panel"><div class="in">
+<div class="top"><div><h2 id="name"></h2><p class="url" id="url"></p></div>
+<div class="tabs" id="fields" role="group" aria-label="Text to count" style="margin:0"></div></div>
+<div class="read" id="read"></div>
+<ol class="cells" id="cells" aria-hidden="true"></ol>
+<p class="say" id="say" aria-live="polite"></p>
+<p class="url">A dot (·) is a space. Every space counts as one character.</p>
+</div></section>
+<section class="band"><div class="in cols">
+<div><h2>What the agent flagged</h2><ul class="flags" id="flags"></ul></div>
+<div><h2>This run</h2><dl id="run"></dl></div>
+</div></section>
+<section class="band panel"><div class="in note">
+<h2>What this does and does not show</h2>
+<p>In v3, Claude counted the characters itself. From v4, Python measures the text, so both numbers always match. That does not mean Claude learned to count. It means Claude no longer does that step.</p>
+<p>v3 started 38 audits. 14 were lost to a network outage, so only the 24 that finished are here. v1 and v2 had one run each, and their answers did not parse.</p>
+<p>The flags are the agent's own words and some are wrong. For example, v4 sometimes calls a past date "future".</p>
+<p>Source: <a href="https://github.com/dannwaneri/seo-agent/tree/main/agent-runs">raw run files</a> and <a href="https://github.com/dannwaneri/seo-agent">code on GitHub</a>.</p>
+</div></section>
+</main>
+<script src="runs.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const NAMES={v3:'v3: Claude counts',v4:'v4: code counts',v5:'v5: code counts, date added'};
+const s={v:'v3',i:0,f:'title'};
+const bad=(r,f)=>r[f].said!==r[f].true;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const runs=()=>DATA[s.v].runs;
+const short=u=>{const x=new URL(u);return x.pathname==='/'?x.hostname+' homepage':x.pathname.split('/').filter(Boolean).pop()};
+function press(label,on,fn,cls,aria){const b=el('button',label,cls);b.type='button';b.setAttribute('aria-pressed',on);if(aria){b.setAttribute('aria-label',aria);b.title=aria}b.onclick=fn;return b}
+function go(change,box,index){Object.assign(s,change);history.replaceState(null,'',`#${s.v}-${s.i+1}-${s.f}`);draw();if(box)$(box).children[index]?.focus()}
+function draw(){
+  const all=runs(),r=all[s.i],x=r[s.f],d=x.said-x.true,n=all.filter(q=>bad(q,s.f)).length;
+  $('versions').replaceChildren(...Object.keys(NAMES).map((v,k)=>press(NAMES[v],v===s.v,()=>{
+    const same=DATA[v].runs.findIndex(q=>q.url===r.url);go({v,i:Math.max(0,same)},'versions',k)})));
+  $('audits').replaceChildren(...all.map((q,k)=>press(k+1,k===s.i,()=>go({i:k},'audits',k),bad(q,s.f)?'bad':'',`Audit ${k+1}, ${short(q.url)}, ${s.f} length ${bad(q,s.f)?'wrong':'right'}`)));
+  $('summary').textContent=`Each square is one audit. Red means the ${s.f} length is wrong: ${n} of ${all.length} in ${s.v}.`;
+  $('name').textContent=short(r.url);$('url').textContent=r.url;
+  $('fields').replaceChildren(...['title','description'].map((f,k)=>press(f==='title'?'Title':'Description',f===s.f,()=>go({f},'fields',k))));
+  const read=$('read');read.className='read'+(d?' off':'');
+  read.replaceChildren(...[[s.v==='v3'?'Claude said':'Audit says',x.said],['True length',x.true],['Difference',d>0?'+'+d:d]].map(([a,b],k)=>{const w=el('div');w.append(el('span',a),el('b',b,'num'+(k===1?'':' err')));return w}));
+  const ch=Array.from(x.text),list=ch.map((c,k)=>{const e=el('li',c===' '?'·':c,k>=x.said?'miss':'');if((k+1)%10===0||k+1===ch.length)e.dataset.n=k+1;return e});
+  for(let k=ch.length;k<x.said;k++){const e=el('li','?','ghost');if(k+1===x.said)e.dataset.n=k+1;list.push(e)}
+  $('cells').replaceChildren(...list);
+  const m=Math.abs(d),c=m===1?'character':'characters';
+  $('say').textContent=d>0?`The ${s.f} ends at ${x.true}. Claude counted ${m} ${c} that ${m===1?'does':'do'} not exist.`:d<0?`The ${s.f} ends at ${x.true}. Claude stopped ${m} ${c} too early.`:s.v==='v3'?`Claude got this one right: ${x.true} characters.`:`Python measured this one: ${x.true} characters.`;
+  $('flags').replaceChildren(...(r.flags.length?r.flags:['No flags.']).map(t=>el('li',t)));
+  $('run').replaceChildren(...[['Version',s.v],['Tool calls',r.tools],['Time',r.seconds.toFixed(1)+' s'],['Tokens in',r.tokens_in.toLocaleString('en')],['Tokens out',r.tokens_out.toLocaleString('en')]].map(([a,b])=>{const w=el('div');w.append(el('dt',a),el('dd',b));return w}));
+}
+function fromHash(){const m=location.hash.match(/^#(v[345])-(\d+)-(title|description)$/);if(m&&DATA[m[1]].runs[m[2]-1])Object.assign(s,{v:m[1],i:m[2]-1,f:m[3]});else Object.assign(s,{v:'v3',f:'title',i:DATA.v3.runs.findIndex(r=>r.url==='https://dannwaneri.com/')});draw()}
+addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>

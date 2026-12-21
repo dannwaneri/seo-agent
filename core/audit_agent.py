@@ -29,6 +29,7 @@ from urllib.parse import urlparse
 import anthropic
 
 from core.extractor import MODEL
+from core.flag_rules import robots_size_flags
 
 AGENT_NAME = "seo-audit-agent"
 MAX_TURNS = 8
@@ -381,6 +382,8 @@ def audit_url(url: str) -> dict:
                     agent_span.set_attribute(f"seo.reported.{k}", reported[k])
             agent_span.set_attribute("seo.wrong_field_count", len(wrong))
             agent_span.set_attribute("seo.flag_count", len(result.get("flags") or []))
+            stats["robots_size_flag_count"] = len(robots_size_flags(result.get("flags")))
+            agent_span.set_attribute("seo.robots_size_flag_count", stats["robots_size_flag_count"])
 
         for k in ("turns", "tool_calls", "tool_errors"):
             agent_span.set_attribute(f"seo.{k}", stats[k])

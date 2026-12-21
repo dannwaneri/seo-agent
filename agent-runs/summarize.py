@@ -13,6 +13,9 @@ import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+
+from core.flag_rules import robots_size_flags  # noqa: E402
 
 # Which batch file is which version (one Sentry environment per version).
 VERSIONS = {
@@ -109,6 +112,13 @@ for v in ("v4", "v5"):
     flags = sum(sum("future" in f.lower() for f in r["flags"]) for r in runs)
     print(f"  {v}: {audits}/{len(runs)} audits with a 'future' flag, {flags} such flags")
 print("  (Which v5 'future' flags are still false was checked by hand against each date.)")
+
+print("\n== 5. robots.txt size flags ==")
+for v in ("v3", "v4", "v5"):
+    runs = [r for r in load(v) if ok(r)]
+    hits = sum(bool(robots_size_flags(r["flags"])) for r in runs)
+    print(f"  {v}: {hits}/{len(runs)} audits")
+print("  (Matches the word rule in core/flag_rules.py. Each match was also read by hand.)")
 
 print("\n== wrong_field_count per run, by version ==")
 for v in ("v3", "v4", "v5", "demo"):

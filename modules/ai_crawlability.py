@@ -40,6 +40,7 @@ import httpx
 
 _FILES = ("robots.txt", "llms.txt", "sitemap.xml")
 _TIMEOUT = 15
+_ROBOTS_TEXT_CAP = 2000  # characters of robots.txt returned to the caller
 _INTER_DOMAIN_DELAY = 0.5  # seconds, be polite to the domains being checked
 
 
@@ -75,6 +76,11 @@ def _check_file(domain: str, filename: str) -> dict:
             result["status"] = "html_fallback"
         else:
             result["status"] = "ok"
+            # v6: return the robots.txt text, not only its size. With the size
+            # alone, the audit agent flagged a correct 67-byte file as suspicious.
+            if filename == "robots.txt":
+                result["text"] = response.text[:_ROBOTS_TEXT_CAP]
+                result["text_truncated"] = len(response.text) > _ROBOTS_TEXT_CAP
 
     except httpx.RequestError as exc:
         result["error"] = f"Request error: {exc}"

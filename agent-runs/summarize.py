@@ -28,6 +28,7 @@ VERSIONS = {
     "20261212T030728Z.json": "v4",
     "20261212T032345Z.json": "v5",
     "20261214T040211Z.json": "demo",
+    "20261221T051015Z.json": "v6",
 }
 
 
@@ -67,7 +68,7 @@ print(f"  total       {total}")
 print("\n== 1. Performance (successful runs) ==")
 print(f"  {'ver':<4} {'ok':>6} {'median in':>10} {'median out':>11} {'median s':>9} {'total in':>9} {'total out':>10}")
 med = {}
-for v in ("v3", "v4", "v5"):
+for v in ("v3", "v4", "v5", "v6"):
     runs = load(v)
     good = [r["_agent"] for r in runs if ok(r)]
     mi = statistics.median(a["input_tokens"] for a in good)
@@ -114,14 +115,14 @@ for v in ("v4", "v5"):
 print("  (Which v5 'future' flags are still false was checked by hand against each date.)")
 
 print("\n== 5. robots.txt size flags ==")
-for v in ("v3", "v4", "v5"):
+for v in ("v3", "v4", "v5", "v6"):
     runs = [r for r in load(v) if ok(r)]
     hits = sum(bool(robots_size_flags(r["flags"])) for r in runs)
     print(f"  {v}: {hits}/{len(runs)} audits")
-print("  (Matches the word rule in core/flag_rules.py. Each match was also read by hand.)")
+print("  (Matches the word rule in core/flag_rules.py. What each match says: agent-runs/v6-result.md)")
 
 print("\n== wrong_field_count per run, by version ==")
-for v in ("v3", "v4", "v5", "demo"):
+for v in ("v3", "v4", "v5", "demo", "v6"):
     runs = [r for r in load(v) if ok(r)]
     wf = [len(r["_agent"].get("wrong_fields") or []) for r in runs]
     print(f"  {v:<5} average {statistics.mean(wf):.2f} over {len(runs)} runs")

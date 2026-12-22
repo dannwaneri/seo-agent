@@ -299,7 +299,7 @@ def audit_url(url: str) -> dict:
 
     messages = [{"role": "user", "content": f"Audit this URL: {url}"}]
     stats = {"turns": 0, "tool_calls": 0, "tool_errors": 0,
-             "input_tokens": 0, "output_tokens": 0, "stop": None}
+             "input_tokens": 0, "output_tokens": 0, "stop": None, "tools_called": []}
     started = time.monotonic()
 
     with sentry_sdk.start_span(
@@ -361,6 +361,7 @@ def audit_url(url: str) -> dict:
             if msg.stop_reason == "tool_use" and tool_uses:
                 results = []
                 for block in tool_uses:
+                    stats["tools_called"].append(block.name)
                     content, is_error = _run_tool(tools, block, sentry_sdk)
                     stats["tool_calls"] += 1
                     stats["tool_errors"] += int(is_error)

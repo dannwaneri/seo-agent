@@ -52,6 +52,13 @@ counted as a tool problem, not a model mistake.
 
 Expected run time for 38: about 70 to 80 minutes with the model kept loaded.
 
+## Test of step 2 (2026-12-22, Sentry environment `dev`, same URL)
+Finished in 37.9 s with the model loaded, 3,886 / 132 tokens, 0 tool errors.
+Sentry shows 1 agent span, 4 `gen_ai.chat` spans with tokens and time, and 4 tool
+spans in one conversation. Cost is empty. Gemma did not call
+`check_ai_crawlability` this time (it did in both timing runs), so "Tools
+skipped" was added to the counts below, before the full run.
+
 ## What is counted
 For each of the 38 audits, as in v6 (`agent-runs/summarize.py`):
 1. **Finished:** the model called `submit_audit`. A call where `flags` is not a
@@ -62,7 +69,9 @@ For each of the 38 audits, as in v6 (`agent-runs/summarize.py`):
    `title` or `description` overwrites them. This number shows if that happens.
 4. **Baseless robots.txt flags:** read by hand, with the v6 rule.
 5. **Time and tokens:** median seconds, median input and output tokens.
-6. **Flags per audit**, next to v6 for the same page. Reported only, no verdict.
+6. **Tools skipped:** which of the four page tools each audit did not call, and
+   audits where `checks_run` names a tool that was not called.
+7. **Flags per audit**, next to v6 for the same page. Reported only, no verdict.
 
 ## Pass rules
 **A. Does the loop run?** Finished audits, out of 38:
@@ -84,6 +93,9 @@ measured field, out of the finished audits:
 **C. Robots.txt (v6 fix).** Audits with a baseless robots.txt flag, out of the
 finished audits, read by hand. Reported next to v6 (1 of 38). No verdict: this
 compares two models, not a fix.
+
+An audit that never calls `check_ai_crawlability` cannot get this flag. So the
+count is also given out of the audits that did call it, with that number.
 
 If A is "No", B and C are reported but not judged.
 

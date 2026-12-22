@@ -1,0 +1,4 @@
+# Same weights as gemma4:e2b-it-qat. Only the context size is set.
+# ollama create gemma4-e2b-16k -f agent-runs/gemma4-e2b-16k.Modelfile
+FROM gemma4:e2b-it-qat
+PARAMETER num_ctx 16384

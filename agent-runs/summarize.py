@@ -29,6 +29,8 @@ VERSIONS = {
     "20261212T032345Z.json": "v5",
     "20261214T040211Z.json": "demo",
     "20261221T051015Z.json": "v6",
+    "20261222T034722Z.json": "v7-test",
+    "20261222T041525Z.json": "v7",
 }
 
 
@@ -68,7 +70,7 @@ print(f"  total       {total}")
 print("\n== 1. Performance (successful runs) ==")
 print(f"  {'ver':<4} {'ok':>6} {'median in':>10} {'median out':>11} {'median s':>9} {'total in':>9} {'total out':>10}")
 med = {}
-for v in ("v3", "v4", "v5", "v6"):
+for v in ("v3", "v4", "v5", "v6", "v7"):
     runs = load(v)
     good = [r["_agent"] for r in runs if ok(r)]
     mi = statistics.median(a["input_tokens"] for a in good)
@@ -115,14 +117,25 @@ for v in ("v4", "v5"):
 print("  (Which v5 'future' flags are still false was checked by hand against each date.)")
 
 print("\n== 5. robots.txt size flags ==")
-for v in ("v3", "v4", "v5", "v6"):
+for v in ("v3", "v4", "v5", "v6", "v7"):
     runs = [r for r in load(v) if ok(r)]
     hits = sum(bool(robots_size_flags(r["flags"])) for r in runs)
     print(f"  {v}: {hits}/{len(runs)} audits")
 print("  (Matches the word rule in core/flag_rules.py. What each match says: agent-runs/v6-result.md)")
 
 print("\n== wrong_field_count per run, by version ==")
-for v in ("v3", "v4", "v5", "demo", "v6"):
+for v in ("v3", "v4", "v5", "demo", "v6", "v7"):
     runs = [r for r in load(v) if ok(r)]
     wf = [len(r["_agent"].get("wrong_fields") or []) for r in runs]
     print(f"  {v:<5} average {statistics.mean(wf):.2f} over {len(runs)} runs")
+
+print("\n== What finished audits contain, Claude v6 and Gemma v7 ==")
+for v in ("v6", "v7"):
+    rs = [r for r in load(v) if ok(r)]
+    # The prompt: human_review is true if status_code >= 400 or a tool failed.
+    due = [(r["status_code"] or 999) >= 400 or r["_agent"]["tool_errors"] > 0 for r in rs]
+    said = [bool(r["human_review"]) for r in rs]
+    print(f"  {v}: {sum(len(r['flags']) for r in rs)} flags, {sum(not r['flags'] for r in rs)} audits with none; "
+          f"human_review true in {sum(said)}, due in {sum(due)}, right in {sum(a == b for a, b in zip(said, due))}/{len(rs)}")
+skipped = [r for r in load("v7") if "check_ai_crawlability" not in r["_agent"]["tools_called"]]
+print(f"  v7: {len(skipped)} audits never called check_ai_crawlability")

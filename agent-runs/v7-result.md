@@ -40,6 +40,7 @@ Claude is right in 37 of 38 audits and Gemma in 4 of 38.
 data found". All four are true for example.com and false for the dev.to post. The
 measured fields for the post stayed right, because code keeps the first page. The final
 audit gives no sign of the mix-up. The trace does: the tool arguments show the wrong URL.
+[Screenshot](../docs/sentry-challenge/13-v7-gemma-wrong-website.jpg).
 
 **3. The 19 entries in `flags`, read one by one**
 

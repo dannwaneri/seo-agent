@@ -15,12 +15,16 @@ The loop is bounded: at most MAX_TURNS model calls per URL, no retries.
 It never writes state.json and never records attestation fingerprints, so
 agent runs stay out of the attestation experiment's data.
 
+AGENT_PROVIDER=ollama runs the same loop with a local model (core/local_model.py).
+Without it, the agent uses Claude.
+
 Usage:
     python main.py agent-audit https://example.com/page [more URLs...]
 """
 import json
 import os
 import re
+import statistics
 import sys
 import time
 from datetime import datetime, timezone
@@ -222,6 +226,35 @@ def _slug(url: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", url.lower()).strip("-")[:60]
 
 
+def _length(result: dict, field: str, key: str):
+    """A reported number, or None if the model replaced the field with something else."""
+    value = result.get(field)
+    return value.get(key) if isinstance(value, dict) else None
+
+
+def _local() -> bool:
+    return os.environ.get("AGENT_PROVIDER", "").lower() == "ollama"
+
+
+def _model_name() -> str:
+    if _local():
+        from core.local_model import LOCAL_MODEL
+        return LOCAL_MODEL
+    return MODEL
+
+
+def _make_client():
+    """Returns (client, the exception its calls raise)."""
+    if _local():
+        import openai
+        from core.local_model import LocalClient
+        return LocalClient(), openai.APIError
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        raise EnvironmentError("ANTHROPIC_API_KEY is not set.")
+    return anthropic.Anthropic(api_key=api_key), anthropic.APIError
+
+
 def _run_tool(tools: _Tools, block, sentry_sdk) -> tuple[str, bool]:
     """Run one tool_use block inside an execute_tool span. Returns (content, is_error)."""
     args_json = json.dumps(block.input, ensure_ascii=False)
@@ -252,11 +285,8 @@ def audit_url(url: str) -> dict:
     import sentry_sdk
     import sentry_sdk.ai
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key:
-        raise EnvironmentError("ANTHROPIC_API_KEY is not set.")
-
-    client = anthropic.Anthropic(api_key=api_key)
+    client, api_error = _make_client()
+    model = _model_name()
     tools = _Tools()
     tool_defs = tools.definitions()
 
@@ -278,7 +308,7 @@ def audit_url(url: str) -> dict:
             "sentry.op": "gen_ai.invoke_agent",
             "gen_ai.operation.name": "invoke_agent",
             "gen_ai.agent.name": AGENT_NAME,
-            "gen_ai.request.model": MODEL,
+            "gen_ai.request.model": model,
             "seo.url": url,
             "seo.today": today,
             "gen_ai.input.messages": json.dumps(
@@ -291,13 +321,13 @@ def audit_url(url: str) -> dict:
             stats["turns"] += 1
             try:
                 msg = client.messages.create(
-                    model=MODEL,
+                    model=model,
                     max_tokens=MAX_TOKENS,
                     system=system_prompt,
                     tools=tool_defs,
                     messages=messages,
                 )
-            except anthropic.APIError as exc:
+            except api_error as exc:
                 stats["stop"] = "api_error"
                 agent_span.status = "error"
                 agent_span.set_attribute("error.type", type(exc).__name__)
@@ -370,9 +400,9 @@ def audit_url(url: str) -> dict:
                 "h1_count": len(snap.get("h1s") or []),
             }
             reported = {
-                "title_length": (result.get("title") or {}).get("length"),
-                "description_length": (result.get("description") or {}).get("length"),
-                "h1_count": (result.get("h1") or {}).get("count"),
+                "title_length": _length(result, "title", "length"),
+                "description_length": _length(result, "description", "length"),
+                "h1_count": _length(result, "h1", "count"),
             }
             wrong = [k for k in truth if reported[k] != truth[k]]
             stats["truth"], stats["reported"], stats["wrong_fields"] = truth, reported, wrong
@@ -381,8 +411,11 @@ def audit_url(url: str) -> dict:
                 if reported[k] is not None:
                     agent_span.set_attribute(f"seo.reported.{k}", reported[k])
             agent_span.set_attribute("seo.wrong_field_count", len(wrong))
-            agent_span.set_attribute("seo.flag_count", len(result.get("flags") or []))
-            stats["robots_size_flag_count"] = len(robots_size_flags(result.get("flags")))
+            flags = result.get("flags")
+            stats["bad_input"] = not (isinstance(flags, list) and all(isinstance(f, str) for f in flags))
+            text_flags = [f for f in flags if isinstance(f, str)] if isinstance(flags, list) else []
+            agent_span.set_attribute("seo.flag_count", len(flags) if isinstance(flags, list) else 0)
+            stats["robots_size_flag_count"] = len(robots_size_flags(text_flags))
             agent_span.set_attribute("seo.robots_size_flag_count", stats["robots_size_flag_count"])
 
         for k in ("turns", "tool_calls", "tool_errors"):
@@ -401,7 +434,10 @@ def run(urls: list[str]) -> list[dict]:
     from core.tracing import init_sentry, flush
 
     tracing_on = init_sentry()
-    print(f"[agent-audit] model={MODEL} tracing={'on' if tracing_on else 'off'}")
+    print(f"[agent-audit] model={_model_name()} tracing={'on' if tracing_on else 'off'}")
+    if _local():
+        from core.local_model import load_model
+        load_model()
 
     out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agent-runs")
     os.makedirs(out_dir, exist_ok=True)
@@ -412,8 +448,15 @@ def run(urls: list[str]) -> list[dict]:
         s = res["_agent"]
         print(f"{url} -> stop={s['stop']} turns={s['turns']} tools={s['tool_calls']} "
               f"tool_errors={s['tool_errors']} in={s['input_tokens']} out={s['output_tokens']} "
-              f"{s['seconds']}s")
+              f"{s['seconds']}s", flush=True)
         results.append(res)
+        if _local():
+            # A local batch takes over an hour: keep what is done so far.
+            with open(os.path.join(out_dir, "partial.json"), "w", encoding="utf-8") as f:
+                json.dump(results, f, indent=2, ensure_ascii=False)
+            if len(results) == 5 and statistics.median(r["_agent"]["seconds"] for r in results) > 300:
+                print("[agent-audit] stop rule: median of the first 5 audits is over 300 s")
+                break
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = os.path.join(out_dir, f"{stamp}.json")

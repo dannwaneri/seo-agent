@@ -20,7 +20,8 @@ python main.py agent-audit https://example.com/ https://example.com/about
 
 Results go to `agent-runs/<timestamp>.json`. If `SENTRY_DSN` is set, every run is traced with Sentry Agent Tracing: one `gen_ai.invoke_agent` span per audit, a `gen_ai.chat` span per model call and a `gen_ai.execute_tool` span per tool call. Each run also records the true page values next to the values in the final audit. Claude wrote those values in v3; code writes them from v4 (`seo.true.*`, `seo.reported.*`, `seo.wrong_field_count`).
 
-- Write-up: *link added when the DEV post is published*
+- Write-up: [My SEO agent got 23 out of 24 title counts wrong](https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27)
+- Replay page: https://dannwaneri.github.io/seo-agent/ (v3 to v5)
 - Raw runs and the script that recomputes the main tables: [`agent-runs/`](agent-runs/) (`python agent-runs/summarize.py`)
 
 ---
